@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praktijkproef · Ochtendproductie Bakkerij De Vijzel · MBO College Centrum</title>
+  
+  <style>
+:root {
+  --brand-primary: #E4002B;
+  --brand-primary-hover: #C10D1A;
+  --brand-logo-red: #ED1A3B;
+  --text-main: #36404D;
+  --text-muted: #5A6577;
+  --bg-page: #F4F5F7;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #DCE1E8;
+  --border-strong: #B8C2D0;
+
+  /* Vaktechnische & statuskleuren (gescheiden van merkkleuren) */
+  --ok-bg: #ECFDF3;
+  --ok-border: #15803D;
+  --ok-text: #14532D;
+  --warn-bg: #FFFBEB;
+  --warn-border: #B45309;
+  --warn-text: #78350F;
+  --hazard-bg: #FEF2F2;
+  --hazard-border: #991B1B;
+  --hazard-text: #7F1D1D;
+  --info-bg: #EFF6FF;
+  --info-border: #1D4ED8;
+  --info-text: #1E3A8A;
+  --tool-active-bg: #FFF7ED;
+  --tool-active-border: #C2410C;
+  --tool-active-text: #9A3412;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(24, 34, 48, 0.08);
+  --shadow-md: 0 6px 20px rgba(24, 34, 48, 0.09);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  background: var(--bg-page);
+  line-height: 1.46;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #1D4ED8;
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header met ongewijzigd collegelogo op wit met vrije ruimte */
+.app-header {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  z-index: 40;
+}
+
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 9px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.logo-box {
+  background: #FFFFFF;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.college-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  aspect-ratio: 176 / 79;
+  object-fit: contain;
+}
+
+.title-block {
+  min-width: 0;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+.meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #EEF1F6;
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.chip-kd {
+  background: var(--info-bg);
+  border-color: #BFDBFE;
+  color: var(--info-text);
+}
+
+.chip-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Knoppen */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--brand-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-primary-hover);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #EEF1F6;
+}
+
+.btn-ghost {
+  background: #EEF1F6;
+  color: var(--text-main);
+  border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: #E2E7EF;
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 5px 11px;
+  font-size: 0.84rem;
+}
+
+/* Main container */
+.app-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 18px 22px 18px;
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+}
+
+.card + .card {
+  margin-top: 12px;
+}
+
+.card-title {
+  margin: 0 0 6px 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.subtle {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* 2-koloms Oefenwerkplaats-layout (68% werkplek / 32% opdracht & voortgang) */
+.workshop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.workshop-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.workshop-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Eén vaste dynamische statusbalk direct boven het SVG-werkvlak */
+.live-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.91rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.live-banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.live-banner.banner-neutral {
+  background: #F8FAFC;
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+
+.live-banner.banner-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+}
+
+.live-banner.banner-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-text);
+}
+
+.live-banner.banner-hazard {
+  background: var(--hazard-bg);
+  border-color: var(--hazard-border);
+  border-width: 2px;
+  color: var(--hazard-text);
+}
+
+.live-banner.banner-info {
+  background: var(--info-bg);
+  border-color: var(--info-border);
+  color: var(--info-text);
+}
+
+/* SVG werkplek-kader */
+.svg-workbench {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.svg-workbench svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.svg-clickable {
+  cursor: pointer;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.svg-clickable:hover {
+  filter: brightness(1.04);
+}
+
+/* Gereedschapsbalk direct onder het werkvlak */
+.tool-tray {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tool-tray-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.tool-hand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--tool-active-bg);
+  border: 1px solid var(--tool-active-border);
+  color: var(--tool-active-text);
+}
+
+.tool-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tool-btn:hover:not(:disabled) {
+  border-color: #1D4ED8;
+  background: #F8FAFC;
+}
+
+.tool-btn.tool-selected {
+  border-color: var(--tool-active-border);
+  background: var(--tool-active-bg);
+  color: var(--tool-active-text);
+  box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.18);
+}
+
+.tool-btn.tool-done {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+/* Zijbalk checklist, voortgang & foutenteller */
+.rail-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 14px;
+}
+
+.rail-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  background: #E2E7EF;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 6px 0 10px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #1D4ED8;
+  transition: width 0.28s ease;
+}
+
+.step-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.85rem;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: #F8FAFC;
+  border: 1px solid var(--border-subtle);
+}
+
+.step-checklist li.step-done {
+  background: var(--ok-bg);
+  border-color: #BBF7D0;
+  color: var(--ok-text);
+}
+
+.step-checklist li.step-active {
+  background: var(--info-bg);
+  border-color: #BFDBFE;
+  color: var(--info-text);
+  font-weight: 600;
+}
+
+/* Veiligheids- en casusnormbalk (direct zichtbaar) */
+.safety-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: var(--warn-bg);
+  border: 1px solid #F59E0B;
+  border-left: 4px solid var(--warn-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  font-size: 0.84rem;
+  color: var(--warn-text);
+}
+
+.safety-strip svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Inklapbare vaktaal/hulp in zijbalk */
+.glossary-panel {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+}
+
+.glossary-panel ul {
+  margin: 6px 0 0 0;
+  padding-left: 16px;
+}
+
+.glossary-panel li + li {
+  margin-top: 4px;
+}
+
+/* Hero op keuzemenu (eigen lichte SVG) */
+.menu-hero {
+  background: #1B2838;
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr;
+  align-items: stretch;
+}
+
+.menu-hero-copy {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FDBA74;
+}
+
+.hero-kicker::before {
+  content: '';
+  width: 18px;
+  height: 3px;
+  background: var(--brand-primary);
+  border-radius: 2px;
+}
+
+.menu-hero h2 {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.menu-hero p {
+  margin: 0;
+  color: #D6E0EC;
+  font-size: 0.94rem;
+}
+
+.hero-station-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.hero-station-btn {
+  min-height: 38px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero-station-btn:hover {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.menu-hero-art {
+  background: #141E2B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.menu-hero-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-hotspot {
+  cursor: pointer;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.hero-hotspot:hover {
+  filter: brightness(1.14);
+}
+
+/* Inspectiekaart (etiketten, voorraad, specificaties) */
+.inspect-card {
+  background: #F8FAFC;
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid #1D4ED8;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-top: 8px;
+  font-size: 0.86rem;
+}
+
+.comm-check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.comm-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #FFFFFF;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+
+.comm-check-item.checked {
+  border-color: #1D4ED8;
+  background: var(--info-bg);
+}
+
+/* Menu kaarten */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.game-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid #36404D;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.game-card.exam-card {
+  border: 2px solid #36404D;
+  border-top: 4px solid #B45309;
+}
+
+.game-card h3 {
+  margin: 4px 0 6px 0;
+  font-size: 1.06rem;
+}
+
+/* Tables & Inputs */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.data-table th, .data-table td {
+  text-align: left;
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.data-table th {
+  font-weight: 700;
+  background: #F8FAFC;
+  color: var(--text-main);
+}
+
+.num-input {
+  width: 82px;
+  min-height: 38px;
+  padding: 5px 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: #FFFFFF;
+}
+
+.text-input {
+  width: 100%;
+  max-width: 360px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  background: #FFFFFF;
+}
+
+.select-input {
+  min-height: 42px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  background: #FFFFFF;
+}
+
+/* Interactive slots & cards */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.batch-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.batch-item {
+  border: 2px solid var(--border-strong);
+  background: #FFFFFF;
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  min-height: 44px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.batch-item:hover {
+  border-color: #1D4ED8;
+  background: #F8FAFC;
+}
+
+.batch-item.selected {
+  border-color: var(--tool-active-border);
+  background: var(--tool-active-bg);
+  box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.2);
+}
+
+.slot-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.slot-box {
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  min-height: 98px;
+  background: #FAFBFC;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.84rem;
+}
+
+.slot-box.drag-over {
+  border-color: #1D4ED8;
+  background: var(--info-bg);
+}
+
+.slot-box.filled {
+  border-style: solid;
+  background: #FFFFFF;
+}
+
+.slot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+  padding: 10px 11px;
+  min-height: 48px;
+  background: #FFFFFF;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.86rem;
+}
+
+.choice-btn:hover:not(:disabled) {
+  border-color: #1D4ED8;
+  background: #F8FAFC;
+}
+
+.choice-btn.active {
+  border-color: #1D4ED8;
+  background: var(--info-bg);
+}
+
+.control-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+input[type="range"] {
+  width: 100%;
+  min-height: 30px;
+  accent-color: #1D4ED8;
+}
+
+/* Functionele lichte animaties */
+@keyframes steamRise {
+  0% { opacity: 0.15; transform: translateY(6px); }
+  50% { opacity: 0.7; transform: translateY(-2px); }
+  100% { opacity: 0.15; transform: translateY(-10px); }
+}
+
+.steam-puff {
+  animation: steamRise 1.8s ease-in-out infinite;
+}
+
+@keyframes pourDrop {
+  0% { opacity: 0; transform: translateY(-12px); }
+  40% { opacity: 0.9; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+
+.pour-anim {
+  animation: pourDrop 0.65s ease-out 1;
+}
+
+/* Certificaat */
+.certificate-box {
+  background: #FFFFFF;
+  border: 3px solid #36404D;
+  border-radius: var(--radius-md);
+  padding: 26px;
+  margin-top: 14px;
+  box-shadow: var(--shadow-md);
+}
+
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.cert-score-badge {
+  background: var(--ok-bg);
+  border: 2px solid var(--ok-border);
+  color: var(--ok-text);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  text-align: center;
+}
+
+.cert-score-badge strong {
+  display: block;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+/* Footer */
+.app-footer {
+  max-width: 1240px;
+  margin: 18px auto 26px auto;
+  padding: 0 18px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Embed / iframe modus (?embed=true of in iframe) */
+body.is-embed .app-footer,
+body.is-embed .embed-hide {
+  display: none !important;
+}
+
+body.is-embed .header-inner {
+  padding: 6px 14px;
+}
+
+body.is-embed .app-main {
+  padding: 10px 14px;
+}
+
+/* Responsive tablet & mobiel */
+@media (max-width: 960px) {
+  .workshop-layout {
+    grid-template-columns: 1fr;
+  }
+  .menu-hero {
+    grid-template-columns: 1fr;
+  }
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    padding: 8px 12px;
+  }
+  .college-logo {
+    height: 36px;
+  }
+  .app-main {
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam-puff, .pour-anim {
+    animation: none !important;
+  }
+}
+
+/* Afdrukken / PDF voor oefencertificaat */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #1F2937 !important;
+  }
+  .app-header,
+  .app-footer,
+  .safety-strip,
+  .no-print {
+    display: none !important;
+  }
+  .app-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .certificate-box {
+    border: 2px solid #36404D !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    break-inside: avoid;
+  }
+  .college-logo {
+    height: 48px !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .cert-score-badge {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+  </style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="logo-box">
+          <img src="data:image/png;base64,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" alt="MBO College Centrum" class="college-logo" width="176" height="79">
+        </div>
+        <div class="title-block">
+          <h1>Praktijkproef · Ochtendproductie Bakkerij De Vijzel</h1>
+          <div class="meta-chips">
+            <span class="chip chip-kd">KD 23250 · P1 Boulanger (25614) · Niv. 4</span>
+            <span class="chip">B1-K1-W1/W2 (p. 7) · W3 (p. 8) · W5 (p. 8–9) · B1-K2-W2 (p. 11)</span>
+            <span class="chip">Richttijd: 15–20 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-sound-toggle aria-pressed="true">Geluid: aan</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="game-root" aria-live="polite"></main>
+
+  <footer class="app-footer">
+    <span>MBO College Centrum · ROC van Amsterdam · KD 23250 Boulangerie (gevalideerd 13-06-2019) · 25614 Boulanger (niveau 4)</span>
+    <span>Fictieve casusgegevens · Productie- en veiligheidsnormen ter validatie door de docent</span>
+  </footer>
+
+  <script>
+    window.MBO_CENTRUM_LOGO = "data:image/png;base64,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";
+(function () {
+  'use strict';
+
+  // Detecteer ?embed=true of plaatsing in iframe
+  const params = new URLSearchParams(window.location.search);
+  const inIframe = (function () {
+    try { return window.self !== window.top; } catch (e) { return true; }
+  })();
+  const isEmbed = params.get('embed') === 'true' || inIframe;
+  if (isEmbed) {
+    document.documentElement.classList.add('is-embed');
+    document.addEventListener('DOMContentLoaded', function () {
+      document.body.classList.add('is-embed');
+    });
+  }
+
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'ok') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === 'warn') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.setValueAtTime(240, now + 0.09);
+        gain.gain.setValueAtTime(0.065, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === 'hazard') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(215, now);
+        osc.frequency.setValueAtTime(175, now + 0.12);
+        gain.gain.setValueAtTime(0.075, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.start(now);
+        osc.stop(now + 0.35);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(440, now);
+        gain.gain.setValueAtTime(0.038, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      }
+    } catch (e) { /* veilig in headless/restrictieve browsers */ }
+  }
+
+  function iconSvg(kind) {
+    if (kind === 'ok') {
+      return '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#15803D"/><path d="M6 10.3l2.6 2.6L14.4 7" stroke="#fff" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+    if (kind === 'hazard') {
+      return '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><polygon points="6,1 14,1 19,6 19,14 14,19 6,19 1,14 1,6" fill="#991B1B"/><path d="M10 5.5v5.5M10 14.2v.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    }
+    if (kind === 'warn') {
+      return '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L18.8 17.5H1.2L10 2z" fill="#B45309"/><path d="M10 7.5v4.6M10 14.6v.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+    }
+    return '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#1D4ED8"/><path d="M10 8.5v5.5M10 6v.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function bannerHtml(opts) {
+    const kind = (opts && opts.kind) || 'neutral';
+    const cls = kind === 'ok' ? 'banner-ok'
+      : kind === 'hazard' ? 'banner-hazard'
+      : kind === 'warn' ? 'banner-warn'
+      : kind === 'info' ? 'banner-info'
+      : 'banner-neutral';
+    const prefix = kind === 'ok' ? 'Goed uitgevoerd: '
+      : kind === 'hazard' ? 'VEILIGHEIDSBLOKKADE: '
+      : kind === 'warn' ? 'Aandachtspunt: '
+      : kind === 'info' ? 'Proefcheck (telt niet mee): '
+      : 'Aan de slag: ';
+    const hintId = 'hint-' + Math.random().toString(36).slice(2, 8);
+    let html = '<div class="live-banner ' + cls + '" role="' + (kind === 'hazard' || kind === 'warn' ? 'alert' : 'status') + '">';
+    html += iconSvg(kind === 'neutral' ? 'info' : kind);
+    html += '<div style="flex:1">';
+    html += '<strong>' + prefix + escHtml((opts && opts.title) || '') + '</strong>';
+    if (opts && opts.text) html += '<div>' + escHtml(opts.text) + '</div>';
+    if (opts && opts.hint) {
+      html += '<div style="margin-top:7px;"><button type="button" class="btn btn-secondary btn-sm" data-toggle-hint="' + hintId + '" aria-expanded="false">Toon hint</button></div>';
+      html += '<div id="' + hintId + '" hidden style="margin-top:7px;padding:7px 10px;background:rgba(255,255,255,0.85);border-radius:6px;border:1px solid rgba(0,0,0,0.12);"><strong>Hint:</strong> ' + escHtml(opts.hint) + '</div>';
+    }
+    html += '</div></div>';
+    return html;
+  }
+
+  function bindHintToggles(scope) {
+    scope.querySelectorAll('[data-toggle-hint]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const box = document.getElementById(btn.getAttribute('data-toggle-hint'));
+        if (!box) return;
+        const show = box.hidden;
+        box.hidden = !show;
+        btn.setAttribute('aria-expanded', String(show));
+        btn.textContent = show ? 'Verberg hint' : 'Toon hint';
+      });
+    });
+  }
+
+  function shuffleDeterministic(arr, seed) {
+    const copy = arr.slice();
+    let s = seed || 1;
+    for (let i = copy.length - 1; i > 0; i--) {
+      s = (s * 9301 + 49297) % 233280;
+      const j = Math.floor((s / 233280) * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function updateSoundButtons() {
+    document.querySelectorAll('[data-sound-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(soundEnabled));
+      btn.textContent = soundEnabled ? 'Geluid: aan' : 'Geluid: uit';
+    });
+  }
+
+  function bindGlobalChrome() {
+    document.querySelectorAll('[data-sound-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        updateSoundButtons();
+        if (soundEnabled) playTone('click');
+      });
+    });
+    updateSoundButtons();
+  }
+
+  function safeMountHtml(container, html) {
+    if (!container) return;
+    container.innerHTML = html;
+  }
+
+  function saveProgress(key, statusObj) {
+    try {
+      const raw = window.sessionStorage.getItem('kd23250_progress');
+      const data = raw ? JSON.parse(raw) : {};
+      data[key] = statusObj;
+      window.sessionStorage.setItem('kd23250_progress', JSON.stringify(data));
+    } catch (e) { /* veilig in sandboxed iframe */ }
+  }
+
+  function getProgress() {
+    try {
+      const raw = window.sessionStorage.getItem('kd23250_progress');
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+
+  window.BoulangerieCore = {
+    isEmbed: isEmbed,
+    playTone: playTone,
+    iconSvg: iconSvg,
+    escHtml: escHtml,
+    bannerHtml: bannerHtml,
+    bindHintToggles: bindHintToggles,
+    shuffleDeterministic: shuffleDeterministic,
+    bindGlobalChrome: bindGlobalChrome,
+    safeMountHtml: safeMountHtml,
+    saveProgress: saveProgress,
+    getProgress: getProgress
+  };
+})();
+
+(function () {
+  'use strict';
+
+  const ZONES = [
+    { id: 'koeling', name: 'Rijsvertrager', temp: '4 °C', ok: true },
+    { id: 'rijskast', name: 'Rijskast', temp: '28 °C', ok: false },
+    { id: 'vriezer', name: 'Vriescel', temp: '−18 °C', ok: false }
+  ];
+
+  const SETS = [
+    {
+      id: 'Set1',
+      label: 'Proefset 1 · Bakkerij De Vijzel (Ochtend A)',
+      intro: 'Zelfstandige ochtendproductie voor Café De Prinsen en Bistro Oosterdok. Geen stappenplan. Score ≥ 80% geeft het oefencertificaat.',
+      p1: {
+        ovenStart: 310,
+        orders: [
+          { id: 'campagne', name: 'Campagne Desem', short: 'Campagne', order: 18, stockFresh: 6, stockOld: 2, temp: 245, bakeMin: 35, dueMin: 390, isNut: false },
+          { id: 'walnoot', name: 'Walnoten-vijgenbrood', short: 'Walnoot', order: 12, stockFresh: 2, stockOld: 1, temp: 215, bakeMin: 30, dueMin: 425, isNut: true },
+          { id: 'brioche', name: 'Brioche Tresse', short: 'Brioche', order: 14, stockFresh: 4, stockOld: 2, temp: 185, bakeMin: 30, dueMin: 460, isNut: false }
+        ]
+      },
+      p2: {
+        linkedId: 'campagne',
+        client: 'Café De Prinsen',
+        product: 'Campagne Desem',
+        pieces: 12,
+        bakedWeight: 500,
+        lossPct: 10,
+        bowlWeight: 460,
+        totalPct: 165,
+        bloem: { name: 'Tarwebloem T65', pct: 100, expected: 4000, tol: 20, color: '#F5EFE2' },
+        water: { name: 'Water (22 °C)', pct: 60, expected: 2400, tol: 20, color: '#93C5FD' },
+        gist: { name: 'Verse gist', pct: 3, expected: 120 },
+        zout: { name: 'Bakkerszout', pct: 2, expected: 80 }
+      },
+      p3: {
+        product: 'Campagne Batard (550 g)',
+        category: 'Ambachtelijk vloerbrood',
+        orderBrief: 'Ovaal vloerbrood met krokante dunne korst, één uitgesproken open ‘oor’ en luchtige kruim.',
+        expectedShape: 'batard',
+        tensionMin: 60,
+        tensionMax: 85,
+        expectedCut: 'single-arc',
+        expectedAngle: '30',
+        tempMin: 230,
+        tempMax: 250,
+        steamMin: 6,
+        steamMax: 14,
+        timeMin: 28,
+        timeMax: 36,
+        needsCut: true
+      },
+      p4: {
+        alert: 'Leveringswijziging 05:30: levering T65-bloem is 60 min vertraagd. Voorraad volstaat voor max 16 baguettes (totaal nodig: 26 st). Bistro Oosterdok (sesam-/notenvrij) vervroegt 14 baguettes naar 06:35.',
+        totalOrder: 26,
+        urgentNeeded: 14,
+        maxBatch1: 16,
+        proposalTitle: 'Zak “Bakkerijmix T65-Goud”',
+        proposalSpec: 'Etiket: Tarwebloem T65 (94%), geroosterde sesamzaadjes (3%), moutmeel (3%). Order Bistro Oosterdok: sesam- en notenvrij.',
+        proposalHazardWhy: 'Etiket bevat 3% sesam (wettelijk allergeen) terwijl de order sesamvrij is. Directe HACCP-blokkade!',
+        commItems: [
+          { id: 'c1', text: 'Batch 1 (14–16 st) op tijd voor 06:35 bevestigen', ok: true },
+          { id: 'c2', text: 'Aangepaste levertijd Batch 2 melden aan leidinggevende', ok: true },
+          { id: 'c3', text: 'Koelstatus wachtend deeg (4 °C) doorgeven aan team', ok: true },
+          { id: 'c4', text: 'Spoedorder Bistro Oosterdok naar 07:45 verschuiven', ok: false },
+          { id: 'c5', text: 'Zelfstandig 20% korting geven zonder overleg', ok: false }
+        ]
+      }
+    },
+    {
+      id: 'Set2',
+      label: 'Proefset 2 · Bakkerij De Vijzel (Ochtend B)',
+      intro: 'Zelfstandige ochtendproductie met andere orders, hoog-hydratatie receptuur en een dekovenstoring. Score ≥ 80% geeft het oefencertificaat.',
+      p1: {
+        ovenStart: 300,
+        orders: [
+          { id: 'ciabatta', name: 'Ciabatta Tradition', short: 'Ciabatta', order: 20, stockFresh: 4, stockOld: 2, temp: 245, bakeMin: 25, dueMin: 360, isNut: false },
+          { id: 'sesam', name: 'Sesam-speltbrood', short: 'Sesam', order: 14, stockFresh: 4, stockOld: 0, temp: 220, bakeMin: 30, dueMin: 405, isNut: true },
+          { id: 'vlecht', name: 'Vlechtbrood Boter', short: 'Vlecht', order: 12, stockFresh: 2, stockOld: 2, temp: 190, bakeMin: 30, dueMin: 445, isNut: false }
+        ]
+      },
+      p2: {
+        linkedId: 'ciabatta',
+        client: 'Bistro Oosterdok',
+        product: 'Ciabatta hoog-hydratatie',
+        pieces: 16,
+        bakedWeight: 400,
+        lossPct: 10,
+        bowlWeight: 510,
+        totalPct: 176,
+        bloem: { name: 'Tarwebloem T55', pct: 100, expected: 4000, tol: 20, color: '#F5EFE2' },
+        water: { name: 'Water (20 °C)', pct: 72, expected: 2880, tol: 20, color: '#93C5FD' },
+        gist: { name: 'Verse gist', pct: 2, expected: 80 },
+        zout: { name: 'Bakkerszout', pct: 2, expected: 80 }
+      },
+      p3: {
+        product: 'Baguette Tradition (350 g)',
+        category: 'Frans vloerbrood',
+        orderBrief: 'Langwerpig model met smalle puntige einden, vijf overlappende sneden en een knapperige korst.',
+        expectedShape: 'baguette',
+        tensionMin: 60,
+        tensionMax: 85,
+        expectedCut: 'five-slash',
+        expectedAngle: '30',
+        tempMin: 235,
+        tempMax: 255,
+        steamMin: 6,
+        steamMax: 14,
+        timeMin: 20,
+        timeMax: 28,
+        needsCut: true
+      },
+      p4: {
+        alert: 'Ovenstoring 05:35: dek 2 valt 45 min uit. Dek 1 kan max 22 pistolets per gang bakken (max 250 °C norm; totaal nodig: 32 st). Café De Prinsen wil 20 pistolets uiterlijk 06:40.',
+        totalOrder: 32,
+        urgentNeeded: 20,
+        maxBatch1: 22,
+        proposalTitle: '“Snelbak-stand dek 1” (285 °C open deur)',
+        proposalSpec: 'Specificatie: Dek 1 naar 285 °C (boven max 250 °C) met ovendeur op een kier om 8 minuten in te lopen.',
+        proposalHazardWhy: '285 °C met geopende deur geeft direct brand-/verbrandingsgevaar en een verbrande korst met rauwe kern!',
+        commItems: [
+          { id: 'c1', text: 'Uitval dek 2 direct melden aan leidinggevende', ok: true },
+          { id: 'c2', text: 'Gang 1 (20–22 st om 06:40) en gang 2 bevestigen', ok: true },
+          { id: 'c3', text: 'Gekoelde plaat voor gang 2 (4 °C) aan collega melden', ok: true },
+          { id: 'c4', text: 'Pistolets 6 min eerder uit de oven halen', ok: false },
+          { id: 'c5', text: 'Productie stilleggen tot monteur klaar is', ok: false }
+        ]
+      }
+    },
+    {
+      id: 'Set3',
+      label: 'Proefset 3 · Bakkerij De Vijzel (Ochtend C)',
+      intro: 'Derde zelfstandige proefset met volkoren desemschaling, verrijkt vlechtbrood en een verlate desemlevering. Score ≥ 80% geeft het oefencertificaat.',
+      p1: {
+        ovenStart: 315,
+        orders: [
+          { id: 'volkoren', name: 'Volkoren Desem', short: 'Volkoren', order: 21, stockFresh: 6, stockOld: 1, temp: 240, bakeMin: 35, dueMin: 390, isNut: false },
+          { id: 'walnoot', name: 'Walnoten-vijgenbrood', short: 'Walnoot', order: 14, stockFresh: 4, stockOld: 2, temp: 215, bakeMin: 30, dueMin: 430, isNut: true },
+          { id: 'vlecht', name: 'Vlechtbrood Boter', short: 'Vlecht', order: 12, stockFresh: 2, stockOld: 1, temp: 190, bakeMin: 30, dueMin: 465, isNut: false }
+        ]
+      },
+      p2: {
+        linkedId: 'volkoren',
+        client: 'Café De Prinsen',
+        product: 'Volkoren Desem',
+        pieces: 15,
+        bakedWeight: 600,
+        lossPct: 10,
+        bowlWeight: 430,
+        totalPct: 180,
+        bloem: { name: 'Volkoren tarwemeel', pct: 100, expected: 5500, tol: 25, color: '#D6B88D' },
+        water: { name: 'Water (24 °C)', pct: 65, expected: 3575, tol: 25, color: '#93C5FD' },
+        gist: { name: 'Actieve desemstarter', pct: 13, expected: 715 },
+        zout: { name: 'Bakkerszout', pct: 2, expected: 110 }
+      },
+      p3: {
+        product: 'Gevlochten Boterbrood (500 g)',
+        category: 'Verrijkt boter-/eideeg',
+        orderBrief: 'Drie gelijkmatige strengen, zachte rijke boterkorst met warme glanzende afwerking (zonder sneden).',
+        expectedShape: 'braid',
+        tensionMin: 50,
+        tensionMax: 75,
+        expectedCut: 'egg-wash',
+        expectedAngle: 'none',
+        tempMin: 185,
+        tempMax: 200,
+        steamMin: 0,
+        steamMax: 0,
+        timeMin: 26,
+        timeMax: 34,
+        needsCut: false
+      },
+      p4: {
+        alert: 'Leveringswijziging 05:25: vloeibare desemstarter komt 50 min te laat. Eigen moederdesem volstaat voor max 14 landbroden (totaal nodig: 24 st). Hotelorder (noten-/lupinevrij) vervroegt 12 broden naar 06:50.',
+        totalOrder: 24,
+        urgentNeeded: 12,
+        maxBatch1: 14,
+        proposalTitle: 'Zak “Zuurdesem-premix Ambacht”',
+        proposalSpec: 'Etiket: Tarwebloem, gedroogde desem, geroosterd lupinemeel (4%), walnootstukjes (2%). Hotelorder: noten- en lupinevrij.',
+        proposalHazardWhy: 'Lupine én walnoot op het etiket zijn wettelijke allergenen terwijl de hotelorder noten-/lupinevrij is. Directe HACCP-blokkade!',
+        commItems: [
+          { id: 'c1', text: 'Batch 1 (12–14 st) op tijd voor 06:50 bevestigen', ok: true },
+          { id: 'c2', text: 'Verlate levertijd Batch 2 met leidinggevende afstemmen', ok: true },
+          { id: 'c3', text: 'Afgedekt voordeeg in koelcel (4 °C) melden aan team', ok: true },
+          { id: 'c4', text: 'Batch 2 zonder overleg schrappen van de dagorder', ok: false },
+          { id: 'c5', text: 'Niets melden zodat de winkel het zelf oplost', ok: false }
+        ]
+      }
+    }
+  ];
+
+  function fmtTime(mins) {
+    return String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+  }
+
+  function mountGame5(root) {
+    const C = window.BoulangerieCore;
+    let setIdx = 0;
+    let phase = 1;
+    let errors = 0;
+    let scores = { p1: 0, p2: 0, p3: 0, p4: 0 };
+    let notes = { p1: '', p2: '', p3: '', p4: '' };
+    let safetyStrikes = { p1: false, p3: false, p4: false };
+    let studentName = '';
+    let banner = null;
+
+    let p1Net = {};
+    let p1Order = [];
+    let p1AllergenSafe = false;
+
+    let p2Calc = { pieceDough: '', totalDough: '', bloem: '', water: '', zout: '' };
+    let p2Tared = false;
+    let p2Bowl = 0;
+    let p2Step = 0;
+    let p2Poured = 0;
+    let p2TarraPenalty = false;
+
+    let p3Shape = 'batard';
+    let p3Tension = 45;
+    let p3Cut = 'cross';
+    let p3Angle = '90';
+    let p3Temp = 210;
+    let p3Steam = 4;
+    let p3Time = 24;
+    let p3Safety = false;
+
+    let p4B1 = 0;
+    let p4B2 = 0;
+    let p4Zone = null;
+    let p4SpecOpen = false;
+    let p4Proposal = null; // 'allow' | 'reject'
+    let p4Comm = {};
+
+    function cur() { return SETS[setIdx]; }
+
+    function resetExam() {
+      const s = cur();
+      phase = 1;
+      errors = 0;
+      scores = { p1: 0, p2: 0, p3: 0, p4: 0 };
+      notes = { p1: '', p2: '', p3: '', p4: '' };
+      safetyStrikes = { p1: false, p3: false, p4: false };
+
+      p1Net = {};
+      s.p1.orders.forEach(function (o) { p1Net[o.id] = ''; });
+      p1Order = [s.p1.orders[2].id, s.p1.orders[1].id, s.p1.orders[0].id];
+      p1AllergenSafe = false;
+
+      p2Calc = { pieceDough: '', totalDough: '', bloem: '', water: '', zout: '' };
+      p2Tared = false;
+      p2Bowl = 0;
+      p2Step = 0;
+      p2Poured = 0;
+      p2TarraPenalty = false;
+
+      p3Shape = s.p3.expectedShape === 'braid' ? 'batard' : 'braid';
+      p3Tension = 45;
+      p3Cut = 'cross';
+      p3Angle = '90';
+      p3Temp = 210;
+      p3Steam = 4;
+      p3Time = 24;
+      p3Safety = false;
+
+      p4B1 = s.p4.totalOrder;
+      p4B2 = 0;
+      p4Zone = null;
+      p4SpecOpen = false;
+      p4Proposal = null;
+      p4Comm = {};
+
+      banner = {
+        kind: 'neutral',
+        title: 'Zelfstandige praktijkproef · Fase 1 van 4 (Ochtendplanning)',
+        text: s.intro
+      };
+      render();
+    }
+
+    function p4CommOk(s) {
+      const sel = Object.keys(p4Comm).filter(function (k) { return p4Comm[k]; });
+      if (sel.length !== 3) return false;
+      return sel.every(function (id) {
+        const it = s.p4.commItems.find(function (x) { return x.id === id; });
+        return it && it.ok;
+      });
+    }
+
+    function svgPhase1(s) {
+      const orders = p1Order.map(function (id) { return s.p1.orders.find(function (x) { return x.id === id; }); });
+      let svg = '<svg viewBox="0 0 700 218" role="img" aria-label="Steenvloer dekoven en bakvolgorde fase 1">';
+      svg += '<rect x="0" y="0" width="700" height="218" rx="10" fill="#1E293B"/>';
+      svg += '<text x="18" y="24" font-size="11.5" font-weight="700" fill="#FEF3C7">BAKKERIJ DE VIJZEL · DEKOVEN 1 (KLAAR ' + fmtTime(s.p1.ovenStart) + ')</text>';
+
+      let t = s.p1.ovenStart;
+      orders.forEach(function (o, i) {
+        const x = 18 + i * 222;
+        const prev = i > 0 ? orders[i - 1].temp : null;
+        const upWarn = prev !== null && o.temp > prev + 5;
+        const st = t + (i === 0 ? 0 : 5) + (upWarn ? 25 : 0);
+        const en = st + o.bakeMin;
+        t = en;
+        svg += '<rect x="' + x + '" y="38" width="210" height="104" rx="8" fill="#0F172A" stroke="' + (upWarn ? '#F87171' : '#475569') + '" stroke-width="1.8"/>';
+        svg += '<text x="' + (x + 12) + '" y="58" font-size="11" font-weight="700" fill="#94A3B8">GANG ' + (i + 1) + ' · ' + fmtTime(st) + '–' + fmtTime(en) + '</text>';
+        svg += '<text x="' + (x + 12) + '" y="82" font-size="13.5" font-weight="700" fill="#FFFFFF">' + C.escHtml(o.short) + (o.isNut ? ' (Allergeen)' : '') + '</text>';
+        svg += '<text x="' + (x + 12) + '" y="102" font-size="11.5" font-weight="700" fill="#FDBA74">' + o.temp + ' °C · ' + o.bakeMin + ' min</text>';
+        svg += '<text x="' + (x + 12) + '" y="124" font-size="10.5" fill="' + (en > o.dueMin ? '#FCA5A5' : '#86EFAC') + '">Afhaal ' + fmtTime(o.dueMin) + (upWarn ? ' · +25m opwarm' : '') + '</text>';
+      });
+
+      // Neutraal ovengereedschap (geen verklappende rode balk!)
+      svg += '<g class="svg-clickable" data-p1-svg-allergen="1" role="button" tabindex="0" aria-label="Gebruik aparte bakplaat en ovenborstel">';
+      svg += '<rect x="18" y="156" width="664" height="46" rx="8" fill="' + (p1AllergenSafe ? '#14532D' : '#334155') + '" stroke="' + (p1AllergenSafe ? '#4ADE80' : '#64748B') + '" stroke-width="1.8"/>';
+      svg += '<text x="34" y="184" font-size="12" font-weight="700" fill="#FFFFFF">' + (p1AllergenSafe ? '✓ Ovengereedschap actief: aparte bakplaat + ovenvloer borstelen' : 'Ovengereedschap in rek (uit): klik om aparte bakplaat + borstel in te zetten') + '</text>';
+      svg += '</g></svg>';
+      return svg;
+    }
+
+    function svgPhase2(s) {
+      const p2 = s.p2;
+      const disp = p2Tared ? p2Bowl : (p2.bowlWeight + p2Bowl);
+      const curIng = p2Step === 0 ? p2.bloem : p2.water;
+      const fillRatio = Math.min(1, p2Bowl / Math.max(100, curIng.expected));
+      const fillH = Math.round(fillRatio * 42);
+      const totalExp = Math.round(p2.bakedWeight * (1 + p2.lossPct / 100)) * p2.pieces;
+
+      let svg = '<svg viewBox="0 0 700 225" role="img" aria-label="Digitale bakkersweegschaal met klikbare TARRA en deegkuip fase 2">';
+      svg += '<rect x="0" y="0" width="700" height="145" fill="#EBF0F6" rx="8"/>';
+      svg += '<rect x="0" y="140" width="700" height="85" fill="#C9A276" rx="4"/>';
+      svg += '<path d="M110 38 L294 38 L272 106 L132 106 Z" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>';
+      if (fillH > 0) svg += '<rect x="136" y="' + (104 - fillH) + '" width="132" height="' + fillH + '" rx="4" fill="' + curIng.color + '"/>';
+      svg += '<text x="202" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#36404D">Mengkom (leeg: ' + p2.bowlWeight + ' g)</text>';
+
+      svg += '<rect x="86" y="108" width="234" height="98" rx="10" fill="#1E293B"/>';
+      svg += '<rect x="102" y="122" width="134" height="50" rx="6" fill="#D9F99D" stroke="#0F172A" stroke-width="1.5"/>';
+      svg += '<text x="110" y="137" font-size="9.5" font-weight="700" fill="#14532D">' + (p2Tared ? 'NETTO (T)' : 'BRUTO') + '</text>';
+      svg += '<text x="228" y="162" text-anchor="end" font-family="monospace" font-size="22" font-weight="700" fill="#14532D">' + disp + ' g</text>';
+      svg += '<g class="svg-clickable" data-p2-svg-tarra="1" role="button" tabindex="0" aria-label="Druk op TARRA op de weegschaal">';
+      svg += '<rect x="246" y="122" width="60" height="50" rx="6" fill="' + (p2Tared ? '#15803D' : '#E4002B') + '" stroke="#FFFFFF" stroke-width="1.5"/>';
+      svg += '<text x="276" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">TARRA</text>';
+      svg += '</g>';
+      svg += '<text x="202" y="194" text-anchor="middle" font-size="10" fill="#CBD5E1">' + (p2Step < 2 ? 'Actief (' + (p2Step + 1) + '/2): ' + C.escHtml(curIng.name) : 'Bloem & water in kuip') + '</text>';
+
+      svg += '<rect x="420" y="18" width="256" height="190" rx="10" fill="rgba(255,255,255,0.92)" stroke="#CBD5E1"/>';
+      svg += '<text x="548" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">RVS-deegkuip · ' + C.escHtml(p2.product) + '</text>';
+      svg += '<path d="M466 60 L630 60 L616 172 L480 172 Z" fill="#F1F5F9" stroke="#475569" stroke-width="2.2"/>';
+      const kh = Math.min(98, Math.round((p2Poured / totalExp) * 115));
+      if (kh > 0) svg += '<rect x="483" y="' + (169 - kh) + '" width="130" height="' + kh + '" rx="4" fill="#E9D5A1"/>';
+      svg += '<text x="548" y="122" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">' + p2Poured + ' g</text>';
+      svg += '<text x="548" y="194" text-anchor="middle" font-size="10.5" fill="#475569">Order uit Fase 1: ' + p2.pieces + ' st · ' + p2.bakedWeight + ' g eind</text>';
+      svg += '</svg>';
+      return svg;
+    }
+
+    function svgPhase3(s) {
+      const p3 = s.p3;
+      const flat = p3Tension < p3.tensionMin;
+      const torn = p3Tension > p3.tensionMax;
+      const rx = p3Shape === 'baguette' ? 148 : 108;
+      const ry = p3Shape === 'baguette' ? (flat ? 28 : 21) : (flat ? 54 : 40);
+      const fill = p3Cut === 'egg-wash' ? '#F6D78B' : '#F3E5C8';
+      const stroke = p3Cut === 'egg-wash' ? '#C89B3C' : '#C5AA80';
+
+      let svg = '<svg viewBox="0 0 700 225" role="img" aria-label="Houten bakkerijwerkbank met rauw deegstuk en dekoven fase 3">';
+      svg += '<rect x="0" y="0" width="700" height="225" rx="10" fill="#D9B78C"/>';
+      svg += '<rect x="14" y="14" width="420" height="197" rx="8" fill="#F6EBDC" stroke="#A87E51" stroke-width="1.8"/>';
+      svg += '<text x="224" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">WERKBANK (RAUW DEEG) · KLIK OP DEEG = +15% SPANNING</text>';
+
+      svg += '<g class="svg-clickable" data-p3-svg-dough="1" role="button" tabindex="0" aria-label="Geef deegstuk extra spanning">';
+      if (p3Shape === 'braid') {
+        for (let k = -2; k <= 2; k++) {
+          svg += '<ellipse cx="' + (224 + k * 28) + '" cy="116" rx="22" ry="18" transform="rotate(-20 ' + (224 + k * 28) + ' 116)" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>';
+        }
+      } else {
+        svg += '<ellipse cx="224" cy="118" rx="' + rx + '" ry="' + ry + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
+      }
+      if (torn) svg += '<path d="M190 106 l12 8 l-8 10 M246 122 l12 8 l-8 8" stroke="#991B1B" stroke-width="2.2" fill="none"/>';
+      if (p3Cut === 'single-arc') svg += '<path d="M' + (224 - rx + 22) + ' 122 Q224 98 ' + (224 + rx - 22) + ' 114" stroke="#854D0E" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+      else if (p3Cut === 'five-slash') {
+        for (let i = -2; i <= 2; i++) svg += '<line x1="' + (224 + i * 44 - 14) + '" y1="126" x2="' + (224 + i * 44 + 14) + '" y2="108" stroke="#854D0E" stroke-width="3" stroke-linecap="round"/>';
+      } else if (p3Cut === 'cross') {
+        svg += '<line x1="190" y1="118" x2="258" y2="118" stroke="#854D0E" stroke-width="3"/><line x1="224" y1="96" x2="224" y2="140" stroke="#854D0E" stroke-width="3"/>';
+      }
+      svg += '</g>';
+      svg += '<text x="224" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Spanning: ' + p3Tension + '% · ' + (p3Cut === 'egg-wash' ? 'Eistrijksel' : 'Hoek ' + p3Angle + '°') + ' · ' + p3Temp + ' °C · ' + p3Steam + ' s · ' + p3Time + ' min</text>';
+
+      // Dekoven rechts met neutraal klikbaar handschoenrekje
+      svg += '<rect x="448" y="14" width="238" height="197" rx="8" fill="#1E293B"/>';
+      svg += '<text x="567" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#FDBA74">DEKOVEN · ' + p3Temp + ' °C</text>';
+      svg += '<rect x="466" y="50" width="202" height="90" rx="6" fill="#292524" stroke="#57534E"/>';
+      if (p3Steam > 0) svg += '<g class="steam-puff"><circle cx="508" cy="82" r="10" fill="#E2E8F0" opacity="0.3"/><circle cx="626" cy="80" r="11" fill="#E2E8F0" opacity="0.3"/></g>';
+      svg += '<text x="567" y="96" text-anchor="middle" font-size="11" fill="#E7E5E4">Stoompuls: ' + p3Steam + ' s · Tijd: ' + p3Time + ' m</text>';
+      svg += '<g class="svg-clickable" data-p3-svg-glove="1" role="button" tabindex="0" aria-label="Ovenhandschoen en inschieter aantrekken">';
+      svg += '<rect x="466" y="154" width="202" height="42" rx="6" fill="' + (p3Safety ? '#14532D' : '#334155') + '" stroke="' + (p3Safety ? '#4ADE80' : '#64748B') + '"/>';
+      svg += '<text x="567" y="179" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">' + (p3Safety ? '✓ Handschoen + inschieter aan' : 'Rek: Handschoen + inschieter') + '</text>';
+      svg += '</g></svg>';
+      return svg;
+    }
+
+    function svgPhase4(s) {
+      const p4 = s.p4;
+      const b1Valid = p4B1 >= p4.urgentNeeded && p4B1 <= p4.maxBatch1;
+      const sumOk = (p4B1 + p4B2) === p4.totalOrder;
+      const haz = p4Proposal === 'allow';
+
+      let svg = '<svg viewBox="0 0 700 212" role="img" aria-label="Werkvloer routing en 3 klimaatcellen fase 4">';
+      svg += '<rect x="0" y="0" width="700" height="212" rx="10" fill="#E8EEF5"/>';
+      svg += '<rect x="14" y="14" width="322" height="184" rx="8" fill="#FFFFFF" stroke="' + (b1Valid && sumOk ? '#15803D' : '#B45309') + '" stroke-width="1.8"/>';
+      svg += '<text x="26" y="36" font-size="11" font-weight="700" fill="#36404D">BATCHVERDELING (SPOED ' + p4.urgentNeeded + ' · MAX ' + p4.maxBatch1 + ' · TOT ' + p4.totalOrder + ')</text>';
+      svg += '<rect x="26" y="48" width="138" height="68" rx="6" fill="' + (b1Valid ? '#ECFDF3' : '#FEF2F2') + '" stroke="' + (b1Valid ? '#15803D' : '#B91C1C') + '"/>';
+      svg += '<text x="95" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">BATCH 1 (NU)</text>';
+      svg += '<text x="95" y="102" text-anchor="middle" font-size="22" font-weight="700" fill="' + (b1Valid ? '#14532D' : '#991B1B') + '">' + p4B1 + ' st</text>';
+      svg += '<rect x="180" y="48" width="144" height="68" rx="6" fill="' + (sumOk ? '#EFF6FF' : '#FFFBEB') + '" stroke="' + (sumOk ? '#1D4ED8' : '#B45309') + '"/>';
+      svg += '<text x="252" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">BATCH 2 (LATER)</text>';
+      svg += '<text x="252" y="102" text-anchor="middle" font-size="22" font-weight="700" fill="' + (sumOk ? '#1E3A8A' : '#78350F') + '">' + p4B2 + ' st</text>';
+      svg += '<text x="26" y="144" font-size="10.5" font-weight="700" fill="' + (haz ? '#991B1B' : '#36404D') + '">Noodvoorstel: ' + (haz ? 'GEBLOKKEERD!' : (p4Proposal === 'reject' ? '✓ Afgewezen' : 'Inspecteer etiket ↓')) + '</text>';
+      svg += '<text x="26" y="166" font-size="10" fill="#5A6577">Totaal: ' + (p4B1 + p4B2) + ' / ' + p4.totalOrder + ' st</text>';
+
+      // 3 neutrale klimaatcellen rechts!
+      svg += '<rect x="350" y="14" width="336" height="184" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>';
+      svg += '<text x="364" y="36" font-size="10.8" font-weight="700" fill="#36404D">PLAATS WACHTEND DEEGREK (KLIK ZONE)</text>';
+      ZONES.forEach(function (z, idx) {
+        const zx = 362 + idx * 106;
+        const sel = p4Zone === z.id;
+        svg += '<g class="svg-clickable" data-p4-svg-zone="' + z.id + '" role="button" tabindex="0" aria-label="Plaats in ' + z.name + '">';
+        svg += '<rect x="' + zx + '" y="48" width="98" height="104" rx="6" fill="' + (sel ? '#EFF6FF' : '#F8FAFC') + '" stroke="' + (sel ? '#1D4ED8' : '#CBD5E1') + '" stroke-width="' + (sel ? '2.4' : '1.4') + '"/>';
+        svg += '<text x="' + (zx + 49) + '" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">' + C.escHtml(z.name) + '</text>';
+        svg += '<text x="' + (zx + 49) + '" y="102" text-anchor="middle" font-family="monospace" font-size="17" font-weight="700" fill="#1E293B">' + C.escHtml(z.temp) + '</text>';
+        svg += '<text x="' + (zx + 49) + '" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (sel ? '#1D4ED8' : '#64748B') + '">' + (sel ? '● Gekozen' : 'Selecteer') + '</text>';
+        svg += '</g>';
+      });
+      svg += '<text x="364" y="180" font-size="10" fill="#5A6577">Kies op vakkennis de beste klimaatzone voor 50–60 min vertraging.</text>';
+      svg += '</svg>';
+      return svg;
+    }
+
+    function renderRail(s) {
+      const pct = Math.round(((Math.min(phase, 5) - 1) / 4) * 100);
+      let html = '<aside class="workshop-rail no-print">';
+      html += '<div class="rail-card">';
+      html += '<div class="rail-stats"><span class="stat-pill">Praktijkproef: <strong>' + (phase <= 4 ? 'Fase ' + phase + '/4' : 'Afgerond') + '</strong></span><span class="stat-pill">Fouten: <strong data-p5-errors>' + errors + '</strong></span></div>';
+      html += '<div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
+      html += '<div class="subtle" style="margin-bottom:8px;font-weight:600;">' + C.escHtml(s.label) + '</div>';
+      html += '<ul class="step-checklist">';
+      html += '<li class="' + (phase > 1 ? 'step-done' : 'step-active') + '">' + (phase > 1 ? '✓' : '1.') + ' Ochtendplanning (B1-K1-W1, p. 7) ' + (phase > 1 ? '· ' + scores.p1 + '/25' : '') + '</li>';
+      html += '<li class="' + (phase > 2 ? 'step-done' : (phase === 2 ? 'step-active' : '')) + '">' + (phase > 2 ? '✓' : '2.') + ' Deeg schalen &amp; tarra (W1/W2, p. 7) ' + (phase > 2 ? '· ' + scores.p2 + '/25' : '') + '</li>';
+      html += '<li class="' + (phase > 3 ? 'step-done' : (phase === 3 ? 'step-active' : '')) + '">' + (phase > 3 ? '✓' : '3.') + ' Vormen &amp; bakken (B1-K1-W3, p. 8) ' + (phase > 3 ? '· ' + scores.p3 + '/25' : '') + '</li>';
+      html += '<li class="' + (phase > 4 ? 'step-done' : (phase === 4 ? 'step-active' : '')) + '">' + (phase > 4 ? '✓' : '4.') + ' Bijsturen (B1-K2-W2 p. 11 · W5 p. 8–9) ' + (phase > 4 ? '· ' + scores.p4 + '/25' : '') + '</li>';
+      html += '</ul>';
+      html += '<div style="margin-top:10px;"><button type="button" class="btn btn-secondary btn-sm" id="p5-new-set" style="width:100%;">Opnieuw (andere proefset)</button></div>';
+      html += '</div>';
+      html += '<div class="safety-strip">' + C.iconSvg('warn') + '<div><strong>Zelfstandige toetsing (geen stappenplan):</strong> Veiligheids- of HACCP-overtredingen blokkeren direct tot herstel (−5 pt). Minimaal 80% vereist voor oefencertificaat. Casusnormen ter docentvalidatie.</div></div>';
+      html += '</aside>';
+      return html;
+    }
+
+    function renderPhaseBody(s) {
+      if (phase === 1) {
+        const shuffledRows = C.shuffleDeterministic(s.p1.orders, setIdx * 17 + 5);
+        let html = '<div class="svg-workbench">' + svgPhase1(s) + '</div>';
+        html += '<div class="tool-tray">';
+        html += '<h2 class="card-title">Fase 1 · Netto aantallen &amp; bakvolgorde (max 25 pt)</h2>';
+        html += '<p class="subtle" style="margin:0 0 8px 0;">Tel alleen verse dagvoorraad mee (oud/afgekeurd brood niet aftrekken). Zet de 3 bakgangen op dekoven 1.</p>';
+        html += '<table class="data-table"><thead><tr><th>Product</th><th>Order</th><th>Rek (voorraad)</th><th>Netto bakken</th><th>Temp / Afhaal</th></tr></thead><tbody>';
+        shuffledRows.forEach(function (o) {
+          const totS = o.stockFresh + o.stockOld;
+          const stTxt = o.stockOld > 0 ? totS + ' st (' + o.stockOld + ' oud)' : totS + ' st vers';
+          html += '<tr><td><strong>' + C.escHtml(o.name) + '</strong>' + (o.isNut ? ' <span class="chip">Allergeen</span>' : '') + '</td>';
+          html += '<td>' + o.order + ' st</td><td>' + stTxt + '</td>';
+          html += '<td><input class="num-input" style="width:68px;" type="number" inputmode="numeric" data-p1-net="' + o.id + '" value="' + C.escHtml(p1Net[o.id]) + '" aria-label="Netto ' + C.escHtml(o.name) + '"> st</td>';
+          html += '<td>' + o.temp + ' °C · ' + fmtTime(o.dueMin) + '</td></tr>';
+        });
+        html += '</tbody></table>';
+        html += '<div class="slot-list" style="margin-top:10px;">';
+        p1Order.forEach(function (id, idx) {
+          const o = s.p1.orders.find(function (x) { return x.id === id; });
+          html += '<div class="slot-box filled"><div><strong>Gang ' + (idx + 1) + '</strong> · ' + C.escHtml(o.short) + ' (' + o.temp + ' °C)</div><div class="slot-controls">';
+          if (idx > 0) html += '<button type="button" class="btn btn-secondary btn-sm" data-p1-move="' + idx + '" data-dir="-1">← Eerder</button>';
+          if (idx < 2) html += '<button type="button" class="btn btn-secondary btn-sm" data-p1-move="' + idx + '" data-dir="1">Later →</button>';
+          html += '</div></div>';
+        });
+        html += '</div>';
+        html += '<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">';
+        html += '<button type="button" class="tool-btn ' + (p1AllergenSafe ? 'tool-done' : '') + '" id="p1-allergen-btn" aria-pressed="' + p1AllergenSafe + '">' + (p1AllergenSafe ? '✓ Aparte bakplaat + ovenborstel actief' : 'Ovengereedschap: aparte bakplaat + borstel') + '</button>';
+        html += '<button type="button" class="btn btn-primary" id="p1-next">Fase 1 inleveren &amp; door naar Fase 2</button>';
+        html += '</div></div>';
+        return html;
+      }
+
+      if (phase === 2) {
+        const p2 = s.p2;
+        const p1UserLinked = p1Net[p2.linkedId] ? ' (jouw Fase 1-invoer: ' + p1Net[p2.linkedId] + ' st)' : '';
+        let html = '<div class="svg-workbench">' + svgPhase2(s) + '</div>';
+        html += '<div class="tool-tray">';
+        html += '<h2 class="card-title">Fase 2 · Deeg schalen &amp; afwegen met tarra (max 25 pt)</h2>';
+        html += '<p class="subtle" style="margin:0 0 8px 0;">Werkorder ' + C.escHtml(p2.client) + ' (uit Fase 1): <strong>' + p2.pieces + '× ' + C.escHtml(p2.product) + '</strong>' + C.escHtml(p1UserLinked) + ' · gewenst eindgewicht ' + p2.bakedWeight + ' g · casus-bakverlies-opslag ' + p2.lossPct + '% · totaal <strong>' + p2.totalPct + '%</strong>.</p>';
+        html += '<div class="two-col">';
+        html += '<table class="data-table"><thead><tr><th>Onderdeel</th><th>%</th><th>Gram</th></tr></thead><tbody>';
+        html += '<tr><td>Deegstukgewicht</td><td>—</td><td><input class="num-input" style="width:76px;" type="number" inputmode="numeric" data-p2-calc="pieceDough" value="' + C.escHtml(p2Calc.pieceDough) + '" aria-label="Deegstukgewicht"></td></tr>';
+        html += '<tr><td>Totale deegmassa</td><td><strong>' + p2.totalPct + '%</strong></td><td><input class="num-input" style="width:76px;" type="number" inputmode="numeric" data-p2-calc="totalDough" value="' + C.escHtml(p2Calc.totalDough) + '" aria-label="Totale deegmassa"></td></tr>';
+        html += '<tr><td>' + C.escHtml(p2.bloem.name) + '</td><td>' + p2.bloem.pct + '%</td><td><input class="num-input" style="width:76px;" type="number" inputmode="numeric" data-p2-calc="bloem" value="' + C.escHtml(p2Calc.bloem) + '" aria-label="Bloem"></td></tr>';
+        html += '<tr><td>' + C.escHtml(p2.water.name) + '</td><td>' + p2.water.pct + '%</td><td><input class="num-input" style="width:76px;" type="number" inputmode="numeric" data-p2-calc="water" value="' + C.escHtml(p2Calc.water) + '" aria-label="Water"></td></tr>';
+        html += '<tr><td>' + C.escHtml(p2.zout.name) + ' (' + p2.gist.name + ' ' + p2.gist.pct + '%)</td><td>' + p2.zout.pct + '%</td><td><input class="num-input" style="width:76px;" type="number" inputmode="numeric" data-p2-calc="zout" value="' + C.escHtml(p2Calc.zout) + '" aria-label="Zout"></td></tr>';
+        html += '</tbody></table>';
+
+        html += '<div>';
+        if (p2Step < 2) {
+          const curIng = p2Step === 0 ? p2.bloem : p2.water;
+          html += '<div style="font-size:0.86rem;font-weight:700;margin-bottom:6px;">Afwegen (' + (p2Step + 1) + '/2): ' + C.escHtml(curIng.name) + '</div>';
+          html += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">';
+          html += '<button type="button" class="btn ' + (p2Tared ? 'btn-secondary' : 'btn-primary') + ' btn-sm" id="p2-tarra">Tarra (T)</button>';
+          html += '<button type="button" class="btn btn-secondary btn-sm" id="p2-empty">Kom legen</button>';
+          [1000, 500, 200, 80].forEach(function (g) { html += '<button type="button" class="btn btn-ghost btn-sm" data-p2-add="' + g + '">+' + g + 'g</button>'; });
+          html += '<button type="button" class="btn btn-secondary btn-sm" data-p2-sub="50">−50g</button>';
+          html += '<button type="button" class="btn btn-secondary btn-sm" data-p2-sub="5">−5g</button>';
+          html += '</div>';
+          html += '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">';
+          html += '<input id="p2-direct" class="num-input" style="width:80px;" type="number" inputmode="numeric" placeholder="display g" aria-label="Displaywaarde">';
+          html += '<button type="button" class="btn btn-secondary btn-sm" id="p2-set">Vul waarde</button>';
+          html += '<button type="button" class="btn btn-primary btn-sm" id="p2-pour">Stort in kuip</button>';
+          html += '</div>';
+        } else {
+          html += '<div class="chip chip-ok" style="padding:8px 10px;">✓ Bloem en water afgewogen in deegkuip.</div>';
+        }
+        html += '</div></div>';
+        html += '<div style="margin-top:12px;"><button type="button" class="btn btn-primary" id="p2-next">Fase 2 inleveren &amp; door naar Fase 3</button></div></div>';
+        return html;
+      }
+
+      if (phase === 3) {
+        const p3 = s.p3;
+        let html = '<div class="svg-workbench">' + svgPhase3(s) + '</div>';
+        html += '<div class="tool-tray">';
+        html += '<h2 class="card-title">Fase 3 · Vormen, insnijden &amp; afbakken (max 25 pt)</h2>';
+        html += '<p style="margin:0 0 10px 0;font-size:0.88rem;"><strong>Productkaart · ' + C.escHtml(p3.product) + ' (' + C.escHtml(p3.category) + '):</strong> ' + C.escHtml(p3.orderBrief) + '</p>';
+        html += '<div class="two-col">';
+        html += '<div>';
+        html += '<div class="control-row"><label class="control-label" for="p3-shape"><span>Vormtechniek</span></label><select id="p3-shape" class="select-input"><option value="braid" ' + (p3Shape === 'braid' ? 'selected' : '') + '>3 strengen vlechten</option><option value="batard" ' + (p3Shape === 'batard' ? 'selected' : '') + '>Ovaal opmaken (naad onder)</option><option value="baguette" ' + (p3Shape === 'baguette' ? 'selected' : '') + '>Langwerpig uitrollen</option></select></div>';
+        html += '<div class="control-row"><label class="control-label" for="p3-tension"><span>Deegspanning</span><strong>' + p3Tension + '%</strong></label><input id="p3-tension" type="range" min="30" max="100" step="5" value="' + p3Tension + '"></div>';
+        html += '<div class="control-row"><label class="control-label" for="p3-cut"><span>Afwerking / insnijden</span></label><select id="p3-cut" class="select-input"><option value="cross" ' + (p3Cut === 'cross' ? 'selected' : '') + '>Kruissnede</option><option value="single-arc" ' + (p3Cut === 'single-arc' ? 'selected' : '') + '>1 lange gebogen snede (10 mm)</option><option value="five-slash" ' + (p3Cut === 'five-slash' ? 'selected' : '') + '>5 overlappende sneden (10 mm)</option><option value="egg-wash" ' + (p3Cut === 'egg-wash' ? 'selected' : '') + '>Eistrijksel (niet snijden)</option></select></div>';
+        if (p3Cut !== 'egg-wash') {
+          html += '<div class="control-row"><label class="control-label" for="p3-angle"><span>Meshoek</span></label><select id="p3-angle" class="select-input"><option value="90" ' + (p3Angle === '90' ? 'selected' : '') + '>90° loodrecht</option><option value="30" ' + (p3Angle === '30' ? 'selected' : '') + '>30° vlak langs korst</option></select></div>';
+        }
+        html += '</div><div>';
+        html += '<div class="control-row"><label class="control-label" for="p3-temp"><span>Oventemperatuur</span><strong>' + p3Temp + ' °C</strong></label><input id="p3-temp" type="range" min="180" max="260" step="5" value="' + p3Temp + '"></div>';
+        html += '<div class="control-row"><label class="control-label" for="p3-steam"><span>Stoompuls</span><strong>' + p3Steam + ' s</strong></label><input id="p3-steam" type="range" min="0" max="16" step="2" value="' + p3Steam + '"></div>';
+        html += '<div class="control-row"><label class="control-label" for="p3-time"><span>Baktijd</span><strong>' + p3Time + ' min</strong></label><input id="p3-time" type="range" min="18" max="40" step="2" value="' + p3Time + '"></div>';
+        html += '<button type="button" class="tool-btn ' + (p3Safety ? 'tool-done' : '') + '" id="p3-safety-btn" aria-pressed="' + p3Safety + '" style="width:100%;">' + (p3Safety ? '✓ Ovenhandschoen + inschieter aan' : 'Ovengereedschap: handschoen + inschieter') + '</button>';
+        html += '</div></div>';
+        html += '<div style="margin-top:12px;"><button type="button" class="btn btn-primary" id="p3-next">Inschieten, beoordelen &amp; door naar Fase 4</button></div></div>';
+        return html;
+      }
+
+      if (phase === 4) {
+        const p4 = s.p4;
+        let html = '<div class="svg-workbench">' + svgPhase4(s) + '</div>';
+        html += '<div class="tool-tray">';
+        html += '<h2 class="card-title">Fase 4 · Leveringswijziging bijsturen (max 25 pt)</h2>';
+        html += '<p style="margin:0 0 10px 0;font-size:0.88rem;">' + C.escHtml(p4.alert) + '</p>';
+        html += '<div class="two-col" style="margin-bottom:10px;">';
+        html += '<div><label for="p4-b1" style="font-size:0.84rem;font-weight:700;display:block;margin-bottom:4px;">Batch 1 nu (spoed ' + p4.urgentNeeded + ', max ' + p4.maxBatch1 + ')</label><input id="p4-b1" class="num-input" type="number" inputmode="numeric" value="' + p4B1 + '"> st</div>';
+        html += '<div><label for="p4-b2" style="font-size:0.84rem;font-weight:700;display:block;margin-bottom:4px;">Batch 2 later (totaal ' + p4.totalOrder + ')</label><input id="p4-b2" class="num-input" type="number" inputmode="numeric" value="' + p4B2 + '"> st</div>';
+        html += '</div>';
+
+        html += '<div style="font-size:0.84rem;font-weight:700;margin-bottom:4px;">Wachtend deegrek plaatsen (klik op zone in SVG of kies hieronder):</div>';
+        html += '<div class="tool-buttons" style="margin-bottom:10px;">';
+        ZONES.forEach(function (z) {
+          html += '<button type="button" class="tool-btn ' + (p4Zone === z.id ? 'tool-selected' : '') + '" data-p4-zone="' + z.id + '">' + C.escHtml(z.name) + ' (' + C.escHtml(z.temp) + ')</button>';
+        });
+        html += '</div>';
+
+        html += '<div style="font-size:0.84rem;font-weight:700;margin-bottom:4px;">Noodvoorstel: ' + C.escHtml(p4.proposalTitle) + '</div>';
+        html += '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">';
+        html += '<button type="button" class="btn btn-secondary btn-sm" id="p4-inspect-spec">' + (p4SpecOpen ? 'Etiket / specificatie geopend' : 'Inspecteer etiket / specificatie') + '</button>';
+        html += '<button type="button" class="btn ' + (p4Proposal === 'allow' ? 'btn-primary' : 'btn-secondary') + ' btn-sm" data-p4-proposal="allow">Toepassen in Batch 1</button>';
+        html += '<button type="button" class="btn ' + (p4Proposal === 'reject' ? 'btn-primary' : 'btn-secondary') + ' btn-sm" data-p4-proposal="reject">Afwijzen &amp; Batch 2 uitstellen</button>';
+        html += '</div>';
+        if (p4SpecOpen) {
+          html += '<div class="inspect-card" id="p4-spec-card"><strong>Etiket / specificatie:</strong> ' + C.escHtml(p4.proposalSpec) + '</div>';
+        }
+
+        html += '<div style="font-size:0.84rem;font-weight:700;margin:10px 0 4px 0;">Melding aan leidinggevende &amp; team (kies exact 3 juiste punten):</div>';
+        html += '<div class="comm-check-grid" style="margin-bottom:12px;">';
+        C.shuffleDeterministic(p4.commItems, setIdx * 19 + 3).forEach(function (it) {
+          const chk = !!p4Comm[it.id];
+          html += '<label class="comm-check-item ' + (chk ? 'checked' : '') + '"><input type="checkbox" data-p4-comm="' + it.id + '" ' + (chk ? 'checked' : '') + ' style="width:17px;height:17px;margin-top:2px;"><span>' + C.escHtml(it.text) + '</span></label>';
+        });
+        html += '</div><button type="button" class="btn btn-primary" id="p4-finish">Praktijkproef afronden &amp; score berekenen</button></div>';
+        return html;
+      }
+      return '';
+    }
+
+    function renderResult(s) {
+      const total = scores.p1 + scores.p2 + scores.p3 + scores.p4;
+      const passed = total >= 80;
+      const today = new Date().toLocaleDateString('nl-NL', { day: '2-digit', month: 'long', year: 'numeric' });
+      const logoSrc = window.MBO_CENTRUM_LOGO || '';
+
+      let html = '<div class="card no-print">';
+      html += '<h2 class="card-title">Einduitslag Praktijkproef · ' + total + '% (' + (passed ? 'Behaald ≥ 80%' : 'Nog onder 80%') + ')</h2>';
+      html += C.bannerHtml({
+        kind: passed ? 'ok' : 'warn',
+        title: passed ? 'Oefencertificaat vrijgegeven (' + total + '%)' : 'Nog niet behaald (' + total + '% · norm ≥ 80%)',
+        text: passed ? 'Vul je naam in en klik op “Printen / Opslaan als PDF” voor inlevering in Canvas.' : 'Bekijk per werkproces waar punten zijn blijven liggen en start opnieuw met een nieuwe proefset.'
+      });
+
+      html += '<table class="data-table" style="margin-top:12px;"><thead><tr><th>Fase &amp; Werkproces (KD 23250)</th><th>Score</th><th>Toelichting</th></tr></thead><tbody>';
+      html += '<tr><td>Fase 1 · Planning (B1-K1-W1, p. 7)</td><td><strong>' + scores.p1 + ' / 25</strong></td><td>' + C.escHtml(notes.p1) + '</td></tr>';
+      html += '<tr><td>Fase 2 · Schalen &amp; tarra (B1-K1-W1/W2, p. 7)</td><td><strong>' + scores.p2 + ' / 25</strong></td><td>' + C.escHtml(notes.p2) + '</td></tr>';
+      html += '<tr><td>Fase 3 · Vormen &amp; bakken (B1-K1-W3, p. 8)</td><td><strong>' + scores.p3 + ' / 25</strong></td><td>' + C.escHtml(notes.p3) + '</td></tr>';
+      html += '<tr><td>Fase 4 · Bijsturen (B1-K2-W2 p. 11 · W5 p. 8–9)</td><td><strong>' + scores.p4 + ' / 25</strong></td><td>' + C.escHtml(notes.p4) + '</td></tr>';
+      html += '</tbody></table>';
+
+      if (passed) {
+        html += '<div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">';
+        html += '<div><label for="cert-name-input" style="display:block;font-size:0.86rem;font-weight:700;margin-bottom:4px;">Naam student (voor op het oefencertificaat):</label>';
+        html += '<input id="cert-name-input" class="text-input" type="text" placeholder="Voor- en achternaam" value="' + C.escHtml(studentName) + '"></div>';
+        html += '<button type="button" class="btn btn-primary" id="cert-print-btn">Printen / Opslaan als PDF</button>';
+        html += '<button type="button" class="btn btn-secondary" id="p5-retry-btn">Opnieuw (nieuwe proefset)</button>';
+        html += '</div>';
+      } else {
+        html += '<div style="margin-top:14px;"><button type="button" class="btn btn-primary" id="p5-retry-btn">Opnieuw proberen (nieuwe proefset)</button></div>';
+      }
+      html += '</div>';
+
+      if (passed) {
+        html += '<section class="certificate-box" id="oefencertificaat" aria-label="Oefencertificaat MBO College Centrum">';
+        html += '<div class="cert-header">';
+        html += '<div class="logo-box" style="padding:4px 0;"><img src="' + logoSrc + '" alt="MBO College Centrum" class="college-logo" width="176" height="79"></div>';
+        html += '<div class="cert-score-badge"><span>Eindscore</span><strong>' + total + '%</strong><span>Norm ≥ 80%</span></div>';
+        html += '</div>';
+        html += '<p style="margin:0;font-size:0.84rem;text-transform:uppercase;letter-spacing:0.06em;color:#5A6577;font-weight:700;">Oefencertificaat · ROC van Amsterdam · MBO College Centrum</p>';
+        html += '<h2 style="margin:6px 0 12px 0;font-size:1.45rem;">Zelfstandige praktijkproef – Ochtendproductie Bakkerij De Vijzel</h2>';
+        html += '<p style="font-size:1.02rem;margin:0 0 14px 0;">Uitgereikt aan: <strong id="cert-name-display" style="font-size:1.15rem;border-bottom:1px solid #36404D;padding-bottom:1px;">' + (studentName ? C.escHtml(studentName) : '................................................') + '</strong></p>';
+        html += '<div class="two-col" style="margin-bottom:14px;font-size:0.9rem;">';
+        html += '<div><strong>Kwalificatiedossier:</strong> KD 23250 Boulangerie (gevalideerd 13-06-2019)<br><strong>Profiel / opleidingscode:</strong> P1 Boulanger (25614) · MBO-niveau 4</div>';
+        html += '<div><strong>Proefset:</strong> ' + C.escHtml(s.label) + '<br><strong>Datum:</strong> ' + C.escHtml(today) + '</div>';
+        html += '</div>';
+        html += '<table class="data-table"><thead><tr><th>Werkproces (KD 23250)</th><th>Score</th></tr></thead><tbody>';
+        html += '<tr><td>B1-K1-W1 (p. 7) · Productieplanning &amp; netto aantallen</td><td>' + scores.p1 + ' / 25 pt</td></tr>';
+        html += '<tr><td>B1-K1-W1 / B1-K1-W2 (p. 7) · Deeg schalen &amp; afwegen (tarra)</td><td>' + scores.p2 + ' / 25 pt</td></tr>';
+        html += '<tr><td>B1-K1-W3 (p. 8) · Vormen, insnijden &amp; veilig afbakken</td><td>' + scores.p3 + ' / 25 pt</td></tr>';
+        html += '<tr><td>B1-K2-W2 (p. 11) / B1-K1-W5 (p. 8–9) · Leveringswijziging &amp; kwaliteitsborging</td><td>' + scores.p4 + ' / 25 pt</td></tr>';
+        html += '</tbody></table>';
+        html += '<p style="margin:14px 0 0 0;font-size:0.8rem;color:#5A6577;">Fictieve casusgegevens ten behoeve van mbo-oefenmateriaal. Productie- en veiligheidsnormen ter validatie door de docent. Sla op als PDF voor inlevering in Canvas.</p>';
+        html += '</section>';
+      }
+
+      return html;
+    }
+
+    function render() {
+      const s = cur();
+      let html = '';
+      if (phase <= 4) {
+        html += '<div class="workshop-layout"><div class="workshop-stage">';
+        html += '<div id="p5-banner">' + C.bannerHtml(banner) + '</div>';
+        html += renderPhaseBody(s);
+        html += '</div>' + renderRail(s) + '</div>';
+      } else {
+        html += renderResult(s);
+      }
+      C.safeMountHtml(root, html);
+      C.bindHintToggles(root);
+      bindEvents();
+    }
+
+    function bindEvents() {
+      const s = cur();
+      const newSetBtn = root.querySelector('#p5-new-set');
+      if (newSetBtn) newSetBtn.addEventListener('click', function () { setIdx = (setIdx + 1) % SETS.length; C.playTone('click'); resetExam(); });
+
+      if (phase === 1) {
+        root.querySelectorAll('[data-p1-net]').forEach(function (inp) {
+          inp.addEventListener('input', function () { p1Net[inp.getAttribute('data-p1-net')] = inp.value; });
+        });
+        root.querySelectorAll('[data-p1-move]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.getAttribute('data-p1-move'));
+            const tgt = idx + Number(btn.getAttribute('data-dir'));
+            const tmp = p1Order[tgt]; p1Order[tgt] = p1Order[idx]; p1Order[idx] = tmp;
+            C.playTone('click'); render();
+          });
+        });
+        function toggleP1Allergen() { p1AllergenSafe = !p1AllergenSafe; C.playTone('click'); render(); }
+        root.querySelector('#p1-allergen-btn').addEventListener('click', toggleP1Allergen);
+        const svgAll = root.querySelector('[data-p1-svg-allergen]');
+        if (svgAll) svgAll.addEventListener('click', toggleP1Allergen);
+
+        root.querySelector('#p1-next').addEventListener('click', function () {
+          const nutIdx = p1Order.findIndex(function (id) { return s.p1.orders.find(function (o) { return o.id === id; }).isNut; });
+          if (nutIdx < 2 && !p1AllergenSafe) {
+            errors += 1;
+            safetyStrikes.p1 = true;
+            C.playTone('hazard');
+            banner = { kind: 'hazard', title: 'Allergenen-kruisbesmetting geblokkeerd (HACCP)', text: 'De allergenenbatch staat vóór een allergeenvrij product zonder aparte bakplaat en ovenborstel. Zet het gereedschap in om door te gaan (−5 pt).' };
+            render(); return;
+          }
+          let pts = 0; const issues = [];
+          const netOk = s.p1.orders.every(function (o) { return Number(p1Net[o.id]) === (o.order - o.stockFresh) && p1Net[o.id] !== ''; });
+          if (netOk) pts += 10; else { errors += 1; issues.push('netto aantallen (of oud brood) wijken af'); }
+          const temps = p1Order.map(function (id) { return s.p1.orders.find(function (o) { return o.id === id; }).temp; });
+          if (temps[0] >= temps[1] && temps[1] >= temps[2]) pts += 10; else { errors += 1; issues.push('oventemperatuur niet aflopend'); }
+          if (!safetyStrikes.p1) pts += 5; else issues.push('allergenenblokkade hersteld (−5 pt)');
+          scores.p1 = pts;
+          notes.p1 = issues.length === 0 ? 'Netto aantallen, volgorde en allergenenbeheersing volledig juist.' : issues.join('; ');
+          phase = 2;
+          banner = { kind: 'neutral', title: 'Fase 2 van 4 · Deeg schalen & afwegen met tarra', text: 'Reken deegstukgewicht, totale massa en grondstoffen zelf uit en weeg bloem en water netto af.' };
+          C.playTone('ok'); render();
+        });
+      }
+
+      if (phase === 2) {
+        const p2 = s.p2;
+        const pieceD = Math.round(p2.bakedWeight * (1 + p2.lossPct / 100));
+        const totalExp = pieceD * p2.pieces;
+
+        root.querySelectorAll('[data-p2-calc]').forEach(function (inp) {
+          inp.addEventListener('input', function () { p2Calc[inp.getAttribute('data-p2-calc')] = inp.value; });
+        });
+        function doP2Tarra() { if (p2Bowl > 0) return; p2Tared = true; C.playTone('ok'); render(); }
+        const tBtn = root.querySelector('#p2-tarra'); if (tBtn) tBtn.addEventListener('click', doP2Tarra);
+        const svgT = root.querySelector('[data-p2-svg-tarra]'); if (svgT) svgT.addEventListener('click', doP2Tarra);
+        const eBtn = root.querySelector('#p2-empty'); if (eBtn) eBtn.addEventListener('click', function () { p2Bowl = 0; C.playTone('click'); render(); });
+        root.querySelectorAll('[data-p2-add]').forEach(function (btn) {
+          btn.addEventListener('click', function () { p2Bowl += Number(btn.getAttribute('data-p2-add')); C.playTone('click'); render(); });
+        });
+        root.querySelectorAll('[data-p2-sub]').forEach(function (btn) {
+          btn.addEventListener('click', function () { p2Bowl = Math.max(0, p2Bowl - Number(btn.getAttribute('data-p2-sub'))); C.playTone('click'); render(); });
+        });
+        const setBtn = root.querySelector('#p2-set');
+        if (setBtn) {
+          setBtn.addEventListener('click', function () {
+            const val = Number(root.querySelector('#p2-direct').value);
+            if (Number.isNaN(val) || val < 0) return;
+            p2Bowl = p2Tared ? val : Math.max(0, val - p2.bowlWeight);
+            C.playTone('click'); render();
+          });
+        }
+        const pourBtn = root.querySelector('#p2-pour');
+        if (pourBtn) {
+          pourBtn.addEventListener('click', function () {
+            const curIng = p2Step === 0 ? p2.bloem : p2.water;
+            const disp = p2Tared ? p2Bowl : (p2.bowlWeight + p2Bowl);
+            if (!p2Tared && Math.abs(disp - curIng.expected) <= curIng.tol) {
+              errors += 1;
+              p2TarraPenalty = true;
+              C.playTone('warn');
+              banner = { kind: 'warn', title: 'Tarra vergeten — verkeerd gewicht (' + p2Bowl + ' g i.p.v. ' + curIng.expected + ' g)', text: 'Door het komgewicht (' + p2.bowlWeight + ' g) zit er ' + p2.bowlWeight + ' g te weinig in de kom. Leeg de kom, druk op TARRA en weeg opnieuw (−5 pt).' };
+              render(); return;
+            }
+            if (Math.abs(p2Bowl - curIng.expected) > curIng.tol) {
+              errors += 1;
+              C.playTone('warn');
+              banner = { kind: 'warn', title: 'Gewicht buiten tolerantie', text: 'Gewogen: ' + p2Bowl + ' g; controleer jouw berekening voor ' + curIng.name + '.' };
+              render(); return;
+            }
+            p2Poured += p2Bowl;
+            p2Step += 1;
+            p2Bowl = 0;
+            p2Tared = false;
+            banner = { kind: 'ok', title: curIng.name + ' in deegkuip gestort', text: p2Step < 2 ? 'Druk opnieuw op TARRA voor ' + p2.water.name + '.' : 'Beide grondstoffen zijn afgewogen. Lever Fase 2 in.' };
+            C.playTone('ok'); render();
+          });
+        }
+        root.querySelector('#p2-next').addEventListener('click', function () {
+          let pts = 0; const issues = [];
+          const pOk = Math.abs(Number(p2Calc.pieceDough) - pieceD) <= 2 && p2Calc.pieceDough !== '';
+          const tOk = Math.abs(Number(p2Calc.totalDough) - totalExp) <= 10 && p2Calc.totalDough !== '';
+          if (pOk && tOk) pts += 5; else { errors += 1; issues.push('deegstukgewicht of totale massa onjuist'); }
+          if (Math.abs(Number(p2Calc.bloem) - p2.bloem.expected) <= 25 && Math.abs(Number(p2Calc.water) - p2.water.expected) <= 25) pts += 5; else { errors += 1; issues.push('bloem/water-berekening wijkt af'); }
+          if (Math.abs(Number(p2Calc.zout) - p2.zout.expected) <= 3 && p2Calc.zout !== '') pts += 5; else { errors += 1; issues.push('zoutberekening onjuist'); }
+          if (p2Step >= 2) { pts += p2TarraPenalty ? 5 : 10; if (p2TarraPenalty) issues.push('tarra-herstel nodig (−5 pt)'); }
+          else { errors += 1; issues.push('niet alle grondstoffen afgewogen'); }
+          scores.p2 = pts;
+          notes.p2 = issues.length === 0 ? 'Bakkerspercentages en afwegen met tarra foutloos.' : issues.join('; ');
+          phase = 3;
+          banner = { kind: 'neutral', title: 'Fase 3 van 4 · Vormen, insnijden & veilig afbakken', text: 'Lees de productkaart en stel op vakkennis vorm, spanning, afwerking, ovenstand en veiligheid in.' };
+          C.playTone('ok'); render();
+        });
+      }
+
+      if (phase === 3) {
+        const p3 = s.p3;
+        function toggleP3Safety() { p3Safety = !p3Safety; C.playTone(p3Safety ? 'ok' : 'click'); render(); }
+        function refreshP3Svg() {
+          const wb = root.querySelector('.svg-workbench');
+          if (wb) {
+            wb.innerHTML = svgPhase3(s);
+            const sd = wb.querySelector('[data-p3-svg-dough]');
+            if (sd) sd.addEventListener('click', function () { p3Tension = Math.min(100, p3Tension + 15); C.playTone('click'); render(); });
+            const sg = wb.querySelector('[data-p3-svg-glove]');
+            if (sg) sg.addEventListener('click', toggleP3Safety);
+          }
+          const tenL = root.querySelector('label[for="p3-tension"] strong'); if (tenL) tenL.textContent = p3Tension + '%';
+          const tmpL = root.querySelector('label[for="p3-temp"] strong'); if (tmpL) tmpL.textContent = p3Temp + ' °C';
+          const stmL = root.querySelector('label[for="p3-steam"] strong'); if (stmL) stmL.textContent = p3Steam + ' s';
+          const timL = root.querySelector('label[for="p3-time"] strong'); if (timL) timL.textContent = p3Time + ' min';
+        }
+        const svgD = root.querySelector('[data-p3-svg-dough]');
+        if (svgD) svgD.addEventListener('click', function () { p3Tension = Math.min(100, p3Tension + 15); C.playTone('click'); render(); });
+        const svgG = root.querySelector('[data-p3-svg-glove]');
+        if (svgG) svgG.addEventListener('click', toggleP3Safety);
+        root.querySelector('#p3-safety-btn').addEventListener('click', toggleP3Safety);
+        root.querySelector('#p3-shape').addEventListener('change', function (e) { p3Shape = e.target.value; refreshP3Svg(); });
+        root.querySelector('#p3-tension').addEventListener('input', function (e) { p3Tension = Number(e.target.value); refreshP3Svg(); });
+        root.querySelector('#p3-cut').addEventListener('change', function (e) { p3Cut = e.target.value; render(); });
+        const angEl = root.querySelector('#p3-angle');
+        if (angEl) angEl.addEventListener('change', function (e) { p3Angle = e.target.value; refreshP3Svg(); });
+        root.querySelector('#p3-temp').addEventListener('input', function (e) { p3Temp = Number(e.target.value); refreshP3Svg(); });
+        root.querySelector('#p3-steam').addEventListener('input', function (e) { p3Steam = Number(e.target.value); refreshP3Svg(); });
+        root.querySelector('#p3-time').addEventListener('input', function (e) { p3Time = Number(e.target.value); refreshP3Svg(); });
+
+        root.querySelector('#p3-next').addEventListener('click', function () {
+          if (!p3Safety) {
+            errors += 1;
+            safetyStrikes.p3 = true;
+            C.playTone('hazard');
+            banner = { kind: 'hazard', title: 'Ovenveiligheid geblokkeerd', text: 'Trek eerst ovenhandschoen en inschieter aan (via de knop of het rek onder de oven) voordat je mag inschieten (−5 pt).' };
+            render(); return;
+          }
+          let pts = 0; const issues = [];
+          if (p3Shape === p3.expectedShape) pts += 5; else { errors += 1; issues.push('vormtechniek onjuist'); }
+          if (p3Tension >= p3.tensionMin && p3Tension <= p3.tensionMax) pts += 5; else { errors += 1; issues.push('deegspanning buiten praktijkbandbreedte'); }
+          const cutOk = p3Cut === p3.expectedCut && (!p3.needsCut || p3Angle === p3.expectedAngle);
+          if (cutOk) pts += 5; else { errors += 1; issues.push('afwerking/snijhoek onjuist'); }
+          const ovenOk = p3Temp >= p3.tempMin && p3Temp <= p3.tempMax && p3Steam >= p3.steamMin && p3Steam <= p3.steamMax && p3Time >= p3.timeMin && p3Time <= p3.timeMax;
+          if (ovenOk) pts += 5; else { errors += 1; issues.push('oven-, stoom- of baktijd buiten norm'); }
+          if (!safetyStrikes.p3) pts += 5; else issues.push('veiligheidsblokkade hersteld (−5 pt)');
+          scores.p3 = pts;
+          notes.p3 = issues.length === 0 ? 'Vorm, spanning, afwerking, oveninstelling en veiligheid op norm.' : issues.join('; ');
+          phase = 4;
+          banner = { kind: 'neutral', title: 'Fase 4 van 4 · Onverwachte wijziging bijsturen', text: 'Splits aantallen, kies de juiste klimaatzone, inspecteer het etiket/noodvoorstel en kies 3 overlegpunten.' };
+          C.playTone('ok'); render();
+        });
+      }
+
+      if (phase === 4) {
+        const p4 = s.p4;
+        function setP4Zone(zid) { p4Zone = zid; C.playTone('click'); render(); }
+        function refreshP4Svg() {
+          const wb = root.querySelector('.svg-workbench');
+          if (wb) {
+            wb.innerHTML = svgPhase4(s);
+            wb.querySelectorAll('[data-p4-svg-zone]').forEach(function (gEl) {
+              gEl.addEventListener('click', function () { setP4Zone(gEl.getAttribute('data-p4-svg-zone')); });
+            });
+          }
+        }
+        root.querySelector('#p4-b1').addEventListener('input', function (e) { p4B1 = Math.max(0, Number(e.target.value) || 0); refreshP4Svg(); });
+        root.querySelector('#p4-b2').addEventListener('input', function (e) { p4B2 = Math.max(0, Number(e.target.value) || 0); refreshP4Svg(); });
+        root.querySelectorAll('[data-p4-svg-zone]').forEach(function (gEl) {
+          gEl.addEventListener('click', function () { setP4Zone(gEl.getAttribute('data-p4-svg-zone')); });
+        });
+        root.querySelectorAll('[data-p4-zone]').forEach(function (btn) {
+          btn.addEventListener('click', function () { setP4Zone(btn.getAttribute('data-p4-zone')); });
+        });
+        root.querySelector('#p4-inspect-spec').addEventListener('click', function () { p4SpecOpen = true; C.playTone('click'); render(); });
+        root.querySelectorAll('[data-p4-proposal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            p4Proposal = btn.getAttribute('data-p4-proposal');
+            if (p4Proposal === 'allow') {
+              errors += 1;
+              safetyStrikes.p4 = true;
+              C.playTone('hazard');
+              banner = { kind: 'hazard', title: 'HACCP / Veiligheidsblokkade', text: p4.proposalHazardWhy + ' Wijs het noodvoorstel af om door te gaan (−5 pt).' };
+            } else {
+              C.playTone('ok');
+              banner = { kind: 'ok', title: 'Noodvoorstel terecht afgewezen', text: 'Rond nu je overlegpunten af en bereken je eindscore.' };
+            }
+            render();
+          });
+        });
+        root.querySelectorAll('[data-p4-comm]').forEach(function (cb) {
+          cb.addEventListener('change', function () { p4Comm[cb.getAttribute('data-p4-comm')] = cb.checked; C.playTone('click'); render(); });
+        });
+        root.querySelector('#p4-finish').addEventListener('click', function () {
+          if (p4Proposal !== 'reject') {
+            errors += 1;
+            safetyStrikes.p4 = true;
+            C.playTone('hazard');
+            banner = { kind: 'hazard', title: 'Afronden geblokkeerd op veiligheid', text: p4Proposal === 'allow' ? p4.proposalHazardWhy : 'Inspecteer eerst het etiket/noodvoorstel en wijs de onveilige oplossing af (−5 pt).' };
+            render(); return;
+          }
+          let pts = 0; const issues = [];
+          if (p4B1 >= p4.urgentNeeded && p4B1 <= p4.maxBatch1 && (p4B1 + p4B2) === p4.totalOrder) pts += 10; else { errors += 1; issues.push('batchverdeling past niet bij voorraad/spoedorder'); }
+          if (p4Zone === 'koeling') pts += 5; else { errors += 1; issues.push('onjuiste klimaatzone voor wachtend deeg'); }
+          if (p4CommOk(s)) pts += 5; else { errors += 1; issues.push('overlegpunten aan leidinggevende onvolledig/onjuist'); }
+          if (!safetyStrikes.p4) pts += 5; else issues.push('veiligheidsblokkade hersteld (−5 pt)');
+          scores.p4 = pts;
+          notes.p4 = issues.length === 0 ? 'Herverdeling, koelcel, etiketbeoordeling en overleg volledig juist.' : issues.join('; ');
+          phase = 5;
+          const total = scores.p1 + scores.p2 + scores.p3 + scores.p4;
+          C.saveProgress('game5', { done: total >= 80, score: total });
+          C.playTone(total >= 80 ? 'ok' : 'warn');
+          render();
+        });
+      }
+
+      if (phase === 5) {
+        const nameInp = root.querySelector('#cert-name-input');
+        if (nameInp) {
+          nameInp.addEventListener('input', function (e) {
+            studentName = e.target.value;
+            const disp = root.querySelector('#cert-name-display');
+            if (disp) disp.textContent = studentName.trim() ? studentName : '................................................';
+          });
+        }
+        const printBtn = root.querySelector('#cert-print-btn');
+        if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+        const retryBtn = root.querySelector('#p5-retry-btn');
+        if (retryBtn) retryBtn.addEventListener('click', function () { setIdx = (setIdx + 1) % SETS.length; C.playTone('click'); resetExam(); });
+      }
+    }
+
+    resetExam();
+  }
+
+  window.BoulangerieGames = window.BoulangerieGames || {};
+  window.BoulangerieGames.game5 = { mount: mountGame5 };
+})();
+
+    document.addEventListener('DOMContentLoaded', function () {
+      window.BoulangerieCore.bindGlobalChrome();
+      window.BoulangerieGames["game5"].mount(document.getElementById('game-root'));
+    });
+  </script>
+</body>
+</html>

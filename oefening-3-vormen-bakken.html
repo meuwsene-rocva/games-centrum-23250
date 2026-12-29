@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oefening 3 · Vormen, insnijden & afbakken · MBO College Centrum</title>
+  
+  <style>
+:root {
+  --brand-primary: #E4002B;
+  --brand-primary-hover: #C10D1A;
+  --brand-logo-red: #ED1A3B;
+  --text-main: #36404D;
+  --text-muted: #5A6577;
+  --bg-page: #F4F5F7;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #DCE1E8;
+  --border-strong: #B8C2D0;
+
+  /* Vaktechnische & statuskleuren (gescheiden van merkkleuren) */
+  --ok-bg: #ECFDF3;
+  --ok-border: #15803D;
+  --ok-text: #14532D;
+  --warn-bg: #FFFBEB;
+  --warn-border: #B45309;
+  --warn-text: #78350F;
+  --hazard-bg: #FEF2F2;
+  --hazard-border: #991B1B;
+  --hazard-text: #7F1D1D;
+  --info-bg: #EFF6FF;
+  --info-border: #1D4ED8;
+  --info-text: #1E3A8A;
+  --tool-active-bg: #FFF7ED;
+  --tool-active-border: #C2410C;
+  --tool-active-text: #9A3412;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(24, 34, 48, 0.08);
+  --shadow-md: 0 6px 20px rgba(24, 34, 48, 0.09);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  background: var(--bg-page);
+  line-height: 1.46;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #1D4ED8;
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header met ongewijzigd collegelogo op wit met vrije ruimte */
+.app-header {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  z-index: 40;
+}
+
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 9px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.logo-box {
+  background: #FFFFFF;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.college-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  aspect-ratio: 176 / 79;
+  object-fit: contain;
+}
+
+.title-block {
+  min-width: 0;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+.meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #EEF1F6;
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.chip-kd {
+  background: var(--info-bg);
+  border-color: #BFDBFE;
+  color: var(--info-text);
+}
+
+.chip-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Knoppen */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--brand-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-primary-hover);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #EEF1F6;
+}
+
+.btn-ghost {
+  background: #EEF1F6;
+  color: var(--text-main);
+  border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: #E2E7EF;
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 5px 11px;
+  font-size: 0.84rem;
+}
+
+/* Main container */
+.app-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 18px 22px 18px;
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+}
+
+.card + .card {
+  margin-top: 12px;
+}
+
+.card-title {
+  margin: 0 0 6px 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.subtle {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* 2-koloms Oefenwerkplaats-layout (68% werkplek / 32% opdracht & voortgang) */
+.workshop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.workshop-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.workshop-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Eén vaste dynamische statusbalk direct boven het SVG-werkvlak */
+.live-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.91rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.live-banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.live-banner.banner-neutral {
+  background: #F8FAFC;
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+
+.live-banner.banner-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+}
+
+.live-banner.banner-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-text);
+}
+
+.live-banner.banner-hazard {
+  background: var(--hazard-bg);
+  border-color: var(--hazard-border);
+  border-width: 2px;
+  color: var(--hazard-text);
+}
+
+.live-banner.banner-info {
+  background: var(--info-bg);
+  border-color: var(--info-border);
+  color: var(--info-text);
+}
+
+/* SVG werkplek-kader */
+.svg-workbench {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.svg-workbench svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.svg-clickable {
+  cursor: pointer;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.svg-clickable:hover {
+  filter: brightness(1.04);
+}
+
+/* Gereedschapsbalk direct onder het werkvlak */
+.tool-tray {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tool-tray-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.tool-hand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--tool-active-bg);
+  border: 1px solid var(--tool-active-border);
+  color: var(--tool-active-text);
+}
+
+.tool-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tool-btn:hover:not(:disabled) {
+  border-color: #1D4ED8;
+  background: #F8FAFC;
+}
+
+.tool-btn.tool-selected {
+  border-color: var(--tool-active-border);
+  background: var(--tool-active-bg);
+  color: var(--tool-active-text);
+  box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.18);
+}
+
+.tool-btn.tool-done {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+/* Zijbalk checklist, voortgang & foutenteller */
+.rail-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 14px;
+}
+
+.rail-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  background: #E2E7EF;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 6px 0 10px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #1D4ED8;
+  transition: width 0.28s ease;
+}
+
+.step-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.85rem;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: #F8FAFC;
+  border: 1px solid var(--border-subtle);
+}
+
+.step-checklist li.step-done {
+  background: var(--ok-bg);
+  border-color: #BBF7D0;
+  color: var(--ok-text);
+}
+
+.step-checklist li.step-active {
+  background: var(--info-bg);
+  border-color: #BFDBFE;
+  color: var(--info-text);
+  font-weight: 600;
+}
+
+/* Veiligheids- en casusnormbalk (direct zichtbaar) */
+.safety-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: var(--warn-bg);
+  border: 1px solid #F59E0B;
+  border-left: 4px solid var(--warn-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  font-size: 0.84rem;
+  color: var(--warn-text);
+}
+
+.safety-strip svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Inklapbare vaktaal/hulp in zijbalk */
+.glossary-panel {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+}
+
+.glossary-panel ul {
+  margin: 6px 0 0 0;
+  padding-left: 16px;
+}
+
+.glossary-panel li + li {
+  margin-top: 4px;
+}
+
+/* Hero op keuzemenu (eigen lichte SVG) */
+.menu-hero {
+  background: #1B2838;
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr;
+  align-items: stretch;
+}
+
+.menu-hero-copy {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FDBA74;
+}
+
+.hero-kicker::before {
+  content: '';
+  width: 18px;
+  height: 3px;
+  background: var(--brand-primary);
+  border-radius: 2px;
+}
+
+.menu-hero h2 {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.menu-hero p {
+  margin: 0;
+  color: #D6E0EC;
+  font-size: 0.94rem;
+}
+
+.hero-station-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.hero-station-btn {
+  min-height: 38px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero-station-btn:hover {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.menu-hero-art {
+  background: #141E2B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.menu-hero-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-hotspot {
+  cursor: pointer;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.hero-hotspot:hover {
+  filter: brightness(1.14);
+}
+
+/* Inspectiekaart (etiketten, voorraad, specificaties) */
+.inspect-card {
+  background: #F8FAFC;
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid #1D4ED8;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-top: 8px;
+  font-size: 0.86rem;
+}
+
+.comm-check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.comm-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #FFFFFF;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+
+.comm-check-item.checked {
+  border-color: #1D4ED8;
+  background: var(--info-bg);
+}
+
+/* Menu kaarten */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.game-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid #36404D;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.game-card.exam-card {
+  border: 2px solid #36404D;
+  border-top: 4px solid #B45309;
+}
+
+.game-card h3 {
+  margin: 4px 0 6px 0;
+  font-size: 1.06rem;
+}
+
+/* Tables & Inputs */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.data-table th, .data-table td {
+  text-align: left;
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.data-table th {
+  font-weight: 700;
+  background: #F8FAFC;
+  color: var(--text-main);
+}
+
+.num-input {
+  width: 82px;
+  min-height: 38px;
+  padding: 5px 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: #FFFFFF;
+}
+
+.text-input {
+  width: 100%;
+  max-width: 360px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  background: #FFFFFF;
+}
+
+.select-input {
+  min-height: 42px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  background: #FFFFFF;
+}
+
+/* Interactive slots & cards */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.batch-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.batch-item {
+  border: 2px solid var(--border-strong);
+  background: #FFFFFF;
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  min-height: 44px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.batch-item:hover {
+  border-color: #1D4ED8;
+  background: #F8FAFC;
+}
+
+.batch-item.selected {
+  border-color: var(--tool-active-border);
+  background: var(--tool-active-bg);
+  box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.2);
+}
+
+.slot-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.slot-box {
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  min-height: 98px;
+  background: #FAFBFC;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.84rem;
+}
+
+.slot-box.drag-over {
+  border-color: #1D4ED8;
+  background: var(--info-bg);
+}
+
+.slot-box.filled {
+  border-style: solid;
+  background: #FFFFFF;
+}
+
+.slot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+  padding: 10px 11px;
+  min-height: 48px;
+  background: #FFFFFF;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.86rem;
+}
+
+.choice-btn:hover:not(:disabled) {
+  border-color: #1D4ED8;
+  background: #F8FAFC;
+}
+
+.choice-btn.active {
+  border-color: #1D4ED8;
+  background: var(--info-bg);
+}
+
+.control-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+input[type="range"] {
+  width: 100%;
+  min-height: 30px;
+  accent-color: #1D4ED8;
+}
+
+/* Functionele lichte animaties */
+@keyframes steamRise {
+  0% { opacity: 0.15; transform: translateY(6px); }
+  50% { opacity: 0.7; transform: translateY(-2px); }
+  100% { opacity: 0.15; transform: translateY(-10px); }
+}
+
+.steam-puff {
+  animation: steamRise 1.8s ease-in-out infinite;
+}
+
+@keyframes pourDrop {
+  0% { opacity: 0; transform: translateY(-12px); }
+  40% { opacity: 0.9; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+
+.pour-anim {
+  animation: pourDrop 0.65s ease-out 1;
+}
+
+/* Certificaat */
+.certificate-box {
+  background: #FFFFFF;
+  border: 3px solid #36404D;
+  border-radius: var(--radius-md);
+  padding: 26px;
+  margin-top: 14px;
+  box-shadow: var(--shadow-md);
+}
+
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.cert-score-badge {
+  background: var(--ok-bg);
+  border: 2px solid var(--ok-border);
+  color: var(--ok-text);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  text-align: center;
+}
+
+.cert-score-badge strong {
+  display: block;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+/* Footer */
+.app-footer {
+  max-width: 1240px;
+  margin: 18px auto 26px auto;
+  padding: 0 18px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Embed / iframe modus (?embed=true of in iframe) */
+body.is-embed .app-footer,
+body.is-embed .embed-hide {
+  display: none !important;
+}
+
+body.is-embed .header-inner {
+  padding: 6px 14px;
+}
+
+body.is-embed .app-main {
+  padding: 10px 14px;
+}
+
+/* Responsive tablet & mobiel */
+@media (max-width: 960px) {
+  .workshop-layout {
+    grid-template-columns: 1fr;
+  }
+  .menu-hero {
+    grid-template-columns: 1fr;
+  }
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    padding: 8px 12px;
+  }
+  .college-logo {
+    height: 36px;
+  }
+  .app-main {
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam-puff, .pour-anim {
+    animation: none !important;
+  }
+}
+
+/* Afdrukken / PDF voor oefencertificaat */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #1F2937 !important;
+  }
+  .app-header,
+  .app-footer,
+  .safety-strip,
+  .no-print {
+    display: none !important;
+  }
+  .app-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .certificate-box {
+    border: 2px solid #36404D !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    break-inside: avoid;
+  }
+  .college-logo {
+    height: 48px !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .cert-score-badge {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+  </style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="logo-box">
+          <img src="data:image/png;base64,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" alt="MBO College Centrum" class="college-logo" width="176" height="79">
+        </div>
+        <div class="title-block">
+          <h1>Oefening 3 · Vormen, insnijden & afbakken</h1>
+          <div class="meta-chips">
+            <span class="chip chip-kd">KD 23250 · P1 Boulanger (25614) · Niv. 4</span>
+            <span class="chip">B1-K1-W3 (KD p. 8)</span>
+            <span class="chip">Richttijd: 5–10 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-sound-toggle aria-pressed="true">Geluid: aan</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="game-root" aria-live="polite"></main>
+
+  <footer class="app-footer">
+    <span>MBO College Centrum · ROC van Amsterdam · KD 23250 Boulangerie (gevalideerd 13-06-2019) · 25614 Boulanger (niveau 4)</span>
+    <span>Fictieve casusgegevens · Productie- en veiligheidsnormen ter validatie door de docent</span>
+  </footer>
+
+  <script>
+    window.MBO_CENTRUM_LOGO = "data:image/png;base64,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";
+(function () {
+  'use strict';
+
+  // Detecteer ?embed=true of plaatsing in iframe
+  const params = new URLSearchParams(window.location.search);
+  const inIframe = (function () {
+    try { return window.self !== window.top; } catch (e) { return true; }
+  })();
+  const isEmbed = params.get('embed') === 'true' || inIframe;
+  if (isEmbed) {
+    document.documentElement.classList.add('is-embed');
+    document.addEventListener('DOMContentLoaded', function () {
+      document.body.classList.add('is-embed');
+    });
+  }
+
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'ok') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === 'warn') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.setValueAtTime(240, now + 0.09);
+        gain.gain.setValueAtTime(0.065, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === 'hazard') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(215, now);
+        osc.frequency.setValueAtTime(175, now + 0.12);
+        gain.gain.setValueAtTime(0.075, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.start(now);
+        osc.stop(now + 0.35);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(440, now);
+        gain.gain.setValueAtTime(0.038, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      }
+    } catch (e) { /* veilig in headless/restrictieve browsers */ }
+  }
+
+  function iconSvg(kind) {
+    if (kind === 'ok') {
+      return '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#15803D"/><path d="M6 10.3l2.6 2.6L14.4 7" stroke="#fff" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+    if (kind === 'hazard') {
+      return '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><polygon points="6,1 14,1 19,6 19,14 14,19 6,19 1,14 1,6" fill="#991B1B"/><path d="M10 5.5v5.5M10 14.2v.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    }
+    if (kind === 'warn') {
+      return '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2L18.8 17.5H1.2L10 2z" fill="#B45309"/><path d="M10 7.5v4.6M10 14.6v.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+    }
+    return '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#1D4ED8"/><path d="M10 8.5v5.5M10 6v.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function bannerHtml(opts) {
+    const kind = (opts && opts.kind) || 'neutral';
+    const cls = kind === 'ok' ? 'banner-ok'
+      : kind === 'hazard' ? 'banner-hazard'
+      : kind === 'warn' ? 'banner-warn'
+      : kind === 'info' ? 'banner-info'
+      : 'banner-neutral';
+    const prefix = kind === 'ok' ? 'Goed uitgevoerd: '
+      : kind === 'hazard' ? 'VEILIGHEIDSBLOKKADE: '
+      : kind === 'warn' ? 'Aandachtspunt: '
+      : kind === 'info' ? 'Proefcheck (telt niet mee): '
+      : 'Aan de slag: ';
+    const hintId = 'hint-' + Math.random().toString(36).slice(2, 8);
+    let html = '<div class="live-banner ' + cls + '" role="' + (kind === 'hazard' || kind === 'warn' ? 'alert' : 'status') + '">';
+    html += iconSvg(kind === 'neutral' ? 'info' : kind);
+    html += '<div style="flex:1">';
+    html += '<strong>' + prefix + escHtml((opts && opts.title) || '') + '</strong>';
+    if (opts && opts.text) html += '<div>' + escHtml(opts.text) + '</div>';
+    if (opts && opts.hint) {
+      html += '<div style="margin-top:7px;"><button type="button" class="btn btn-secondary btn-sm" data-toggle-hint="' + hintId + '" aria-expanded="false">Toon hint</button></div>';
+      html += '<div id="' + hintId + '" hidden style="margin-top:7px;padding:7px 10px;background:rgba(255,255,255,0.85);border-radius:6px;border:1px solid rgba(0,0,0,0.12);"><strong>Hint:</strong> ' + escHtml(opts.hint) + '</div>';
+    }
+    html += '</div></div>';
+    return html;
+  }
+
+  function bindHintToggles(scope) {
+    scope.querySelectorAll('[data-toggle-hint]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const box = document.getElementById(btn.getAttribute('data-toggle-hint'));
+        if (!box) return;
+        const show = box.hidden;
+        box.hidden = !show;
+        btn.setAttribute('aria-expanded', String(show));
+        btn.textContent = show ? 'Verberg hint' : 'Toon hint';
+      });
+    });
+  }
+
+  function shuffleDeterministic(arr, seed) {
+    const copy = arr.slice();
+    let s = seed || 1;
+    for (let i = copy.length - 1; i > 0; i--) {
+      s = (s * 9301 + 49297) % 233280;
+      const j = Math.floor((s / 233280) * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function updateSoundButtons() {
+    document.querySelectorAll('[data-sound-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(soundEnabled));
+      btn.textContent = soundEnabled ? 'Geluid: aan' : 'Geluid: uit';
+    });
+  }
+
+  function bindGlobalChrome() {
+    document.querySelectorAll('[data-sound-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        updateSoundButtons();
+        if (soundEnabled) playTone('click');
+      });
+    });
+    updateSoundButtons();
+  }
+
+  function safeMountHtml(container, html) {
+    if (!container) return;
+    container.innerHTML = html;
+  }
+
+  function saveProgress(key, statusObj) {
+    try {
+      const raw = window.sessionStorage.getItem('kd23250_progress');
+      const data = raw ? JSON.parse(raw) : {};
+      data[key] = statusObj;
+      window.sessionStorage.setItem('kd23250_progress', JSON.stringify(data));
+    } catch (e) { /* veilig in sandboxed iframe */ }
+  }
+
+  function getProgress() {
+    try {
+      const raw = window.sessionStorage.getItem('kd23250_progress');
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+
+  window.BoulangerieCore = {
+    isEmbed: isEmbed,
+    playTone: playTone,
+    iconSvg: iconSvg,
+    escHtml: escHtml,
+    bannerHtml: bannerHtml,
+    bindHintToggles: bindHintToggles,
+    shuffleDeterministic: shuffleDeterministic,
+    bindGlobalChrome: bindGlobalChrome,
+    safeMountHtml: safeMountHtml,
+    saveProgress: saveProgress,
+    getProgress: getProgress
+  };
+})();
+
+(function () {
+  'use strict';
+
+  const VARIANTS = [
+    {
+      id: 'A',
+      label: 'Variant A · Desem Batard (650 g)',
+      cardNr: 'BESTELKAART 104',
+      product: 'Desem Batard (650 g)',
+      category: 'Ambachtelijk vloerbrood',
+      orderBrief: 'Krokante dunne vloerkorst, strak ovaal model met één uitgesproken open ‘oor’ en luchtige kruim.',
+      expectedShape: 'batard',
+      tensionMin: 65,
+      tensionMax: 85,
+      expectedCut: 'single-arc',
+      expectedAngle: '30',
+      expectedDepth: '10',
+      tempMin: 235,
+      tempMax: 245,
+      steamMin: 8,
+      steamMax: 12,
+      timeMin: 30,
+      timeMax: 36,
+      needsCut: true
+    },
+    {
+      id: 'B',
+      label: 'Variant B · Baguette Tradition (350 g)',
+      cardNr: 'BESTELKAART 118',
+      product: 'Baguette Tradition (350 g)',
+      category: 'Frans vloerbrood',
+      orderBrief: 'Langwerpig model met smalle getaperde uiteinden, vijf overlappende sneden en een knapperige korst.',
+      expectedShape: 'baguette',
+      tensionMin: 65,
+      tensionMax: 85,
+      expectedCut: 'five-slash',
+      expectedAngle: '30',
+      expectedDepth: '10',
+      tempMin: 240,
+      tempMax: 250,
+      steamMin: 8,
+      steamMax: 12,
+      timeMin: 22,
+      timeMax: 26,
+      needsCut: true
+    },
+    {
+      id: 'C',
+      label: 'Variant C · Vlechtbrood Boter (500 g)',
+      cardNr: 'BESTELKAART 126',
+      product: 'Gevlochten Boterbrood (500 g)',
+      category: 'Verrijkt boter-/eideeg',
+      orderBrief: 'Drie gelijkmatige strengen met gesloten uiteinden, zachte rijke boterkorst en warme glanzende afwerking.',
+      expectedShape: 'braid',
+      tensionMin: 55,
+      tensionMax: 75,
+      expectedCut: 'egg-wash',
+      expectedAngle: 'none',
+      expectedDepth: '0',
+      tempMin: 185,
+      tempMax: 195,
+      steamMin: 0,
+      steamMax: 0,
+      timeMin: 28,
+      timeMax: 32,
+      needsCut: false
+    }
+  ];
+
+  const SHAPE_OPTIONS = [
+    { id: 'batard', label: 'Ovaal opmaken' },
+    { id: 'baguette', label: 'Langwerpig uitrollen' },
+    { id: 'braid', label: '3 strengen vlechten' }
+  ];
+
+  const CUT_OPTIONS = [
+    { id: 'single-arc', label: '1 lange snede' },
+    { id: 'five-slash', label: '5 schuine sneden' },
+    { id: 'cross', label: 'Kruissnede' },
+    { id: 'egg-wash', label: 'Eistrijksel (niet snijden)' }
+  ];
+
+  function drawModelIcon(vr, x, y) {
+    let g = '<g transform="translate(' + x + ',' + y + ')">';
+    if (vr.expectedShape === 'braid') {
+      for (let k = -1; k <= 1; k++) {
+        g += '<ellipse cx="' + (65 + k * 24) + '" cy="28" rx="18" ry="13" transform="rotate(-22 ' + (65 + k * 24) + ' 28)" fill="#D99432" stroke="#8A4F19" stroke-width="1.6"/>';
+        g += '<ellipse cx="' + (73 + k * 24) + '" cy="36" rx="17" ry="12" transform="rotate(22 ' + (73 + k * 24) + ' 36)" fill="#D99432" stroke="#8A4F19" stroke-width="1.6"/>';
+      }
+    } else if (vr.expectedShape === 'baguette') {
+      g += '<ellipse cx="70" cy="34" rx="60" ry="14" fill="#C87D32" stroke="#78350F" stroke-width="1.8"/>';
+      for (let s = -2; s <= 2; s++) {
+        g += '<line x1="' + (70 + s * 18 - 7) + '" y1="40" x2="' + (70 + s * 18 + 7) + '" y2="28" stroke="#FEF3C7" stroke-width="2.5" stroke-linecap="round"/>';
+      }
+    } else {
+      g += '<ellipse cx="70" cy="34" rx="48" ry="22" fill="#C87D32" stroke="#78350F" stroke-width="1.8"/>';
+      g += '<path d="M32 36 Q70 22 108 32" stroke="#FEF3C7" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    }
+    g += '</g>';
+    return g;
+  }
+
+  function mountGame3(root) {
+    const C = window.BoulangerieCore;
+    let variantIdx = 0;
+    let errors = 0;
+    let shape = 'baguette';
+    let tension = 40;
+    let cutPattern = 'cross';
+    let cutAngle = '90';
+    let cutDepth = '20';
+    let ovenTemp = 210;
+    let steamSec = 4;
+    let bakeTime = 24;
+    let safetyChecked = false;
+    let activeTool = 'hands'; // hands | lame | brush | glove
+    let bakedResult = null;
+    let isTrialBake = false;
+    let completed = false;
+    let banner = null;
+
+    function v() { return VARIANTS[variantIdx]; }
+
+    function resetState() {
+      const vr = v();
+      errors = 0;
+      shape = variantIdx === 0 ? 'baguette' : 'batard';
+      tension = 40;
+      cutPattern = 'cross';
+      cutAngle = '90';
+      cutDepth = '20';
+      ovenTemp = 210;
+      steamSec = 4;
+      bakeTime = 24;
+      safetyChecked = false;
+      activeTool = 'hands';
+      bakedResult = null;
+      isTrialBake = false;
+      completed = false;
+      banner = {
+        kind: 'neutral',
+        title: 'Werkbank · ' + vr.product,
+        text: 'Lees de bestelkaart rechtsboven. Pak gereedschap (vormhanden, lame of kwast), handel direct op het deegstuk en stel de dekoven zelf op vakkennis in.'
+      };
+      render();
+    }
+
+    function evaluateBake(vr) {
+      const issues = [];
+      if (shape !== vr.expectedShape) {
+        issues.push({
+          field: 'Model / vorm',
+          symptom: 'Het gebakken model wijkt af van de bestelkaart (' + vr.product + ').',
+          hint: 'Kies de vormtechniek die aansluit bij ' + vr.product + '.'
+        });
+      }
+      if (tension < vr.tensionMin) {
+        issues.push({
+          field: 'Oppervlaktespanning',
+          symptom: 'Het brood is breed en plat uitgezakt in de oven in plaats van hoog gerezen.',
+          hint: 'Geef extra vormslagen (met Vormhanden op het deeg) tot het deeg strak staat (' + vr.tensionMin + '–' + vr.tensionMax + '%).'
+        });
+      } else if (tension > vr.tensionMax) {
+        issues.push({
+          field: 'Oppervlaktespanning',
+          symptom: 'De buitenhuid is tijdens het vormen ingescheurd waardoor gas ontsnapte.',
+          hint: 'Ontspan het deeg en stop eerder met op spanning brengen (' + vr.tensionMin + '–' + vr.tensionMax + '%).'
+        });
+      }
+      if (cutPattern !== vr.expectedCut) {
+        issues.push({
+          field: 'Afwerking / insnijding',
+          symptom: vr.needsCut ? 'De korst opent niet in het gevraagde patroon van de bestelkaart.' : 'De vlechten zijn beschadigd door insnijden; de glanzende korst ontbreekt.',
+          hint: vr.needsCut ? 'Kies het snijpatroon dat past bij ' + vr.product + '.' : 'Snijd boter-/vlechtbrood niet in; gebruik de eistrijkselkwast.'
+        });
+      } else if (vr.needsCut) {
+        if (cutAngle !== vr.expectedAngle) {
+          issues.push({
+            field: 'Snijhoek',
+            symptom: 'De snede is breed uit elkaar getrokken zonder opstaand ‘oor’.',
+            hint: 'Zet het lame-mesje vlak (30°) langs het deegoppervlak.'
+          });
+        }
+        if (cutDepth !== vr.expectedDepth) {
+          issues.push({
+            field: 'Snijdiepte',
+            symptom: cutDepth === '20' ? 'De kern is weggezakt door een te diepe snede.' : 'De korst is ongecontroleerd langs de zijkant opengescheurd omdat de snede te ondiep was.',
+            hint: 'Stel de lame in op 10 mm standaard snijdiepte.'
+          });
+        }
+      }
+      if (ovenTemp < vr.tempMin || ovenTemp > vr.tempMax) {
+        issues.push({
+          field: 'Korstkleur / oventemperatuur',
+          symptom: ovenTemp > vr.tempMax ? 'De korst is veel te donker/verbrand terwijl de kern krap gaar is.' : 'De korst is te bleek en taai met weinig ovenrijs.',
+          hint: vr.category.indexOf('Verrijkt') !== -1
+            ? 'Verrijkt boter-/suikerdeeg kleurt snel en bakt op lagere temperatuur (185–195 °C).'
+            : 'Vloerbrood vraagt een hete steenvloer (' + vr.tempMin + '–' + vr.tempMax + ' °C).'
+        });
+      }
+      if (steamSec < vr.steamMin || steamSec > vr.steamMax) {
+        issues.push({
+          field: 'Korstglans / stoom',
+          symptom: vr.steamMax === 0
+            ? 'Het met ei bestreken oppervlak is dof en mat uit de oven gekomen.'
+            : (steamSec < vr.steamMin ? 'De korst is dik en dof gebleven met zijschuren door te snel korstsluiten.' : 'De korst is week gebleven zonder knapperige beet.'),
+          hint: vr.steamMax === 0 ? 'Gebruik 0 s stoom bij eistrijksel.' : 'Vloerbrood vraagt een korte stoompuls van ' + vr.steamMin + '–' + vr.steamMax + ' s bij inschieten.'
+        });
+      }
+      if (bakeTime < vr.timeMin || bakeTime > vr.timeMax) {
+        issues.push({
+          field: 'Garing / baktijd',
+          symptom: bakeTime < vr.timeMin ? 'De kruim is nog klef en onvoldoende doorbakken.' : 'Het brood heeft te veel vocht verloren en heeft een droge, dikke korst.',
+          hint: 'Pas de baktijd aan op stukgewicht (' + vr.timeMin + '–' + vr.timeMax + ' min).'
+        });
+      }
+      return issues;
+    }
+
+    function buildWorkbenchSvg(vr) {
+      const isBaked = !!bakedResult;
+      const issues = bakedResult ? bakedResult.issues : [];
+      const flat = tension < vr.tensionMin;
+      const torn = tension > vr.tensionMax;
+      const burnt = isBaked && ovenTemp > vr.tempMax;
+      const pale = isBaked && (ovenTemp < vr.tempMin || bakeTime < vr.timeMin);
+      const sideTear = isBaked && vr.needsCut && (steamSec < vr.steamMin || cutDepth === '4');
+      const goodBake = isBaked && issues.length === 0;
+
+      let fill = '#F3E5C8';
+      let stroke = '#C5AA80';
+      if (isBaked) {
+        if (burnt) { fill = '#4A2511'; stroke = '#2A1207'; }
+        else if (pale) { fill = '#E9D2A2'; stroke = '#BFA06A'; }
+        else { fill = '#C87D32'; stroke = '#8A4F19'; }
+      } else if (cutPattern === 'egg-wash') {
+        fill = '#F6D78B';
+        stroke = '#C89B3C';
+      }
+
+      const spreadRx = shape === 'baguette' ? 168 : 118;
+      const spreadRy = shape === 'baguette' ? (flat ? 30 : 22) : (flat ? 58 : 44);
+      const scaleH = flat ? 0.7 : (goodBake ? 1.15 : 1.0);
+
+      const actionCue = activeTool === 'lame'
+        ? 'LAME ACTIEF · SLEEP OF KLIK OP DEEG OM IN TE SNIJDEN'
+        : activeTool === 'brush'
+          ? 'KWAST ACTIEF · KLIK OP DEEG VOOR EISTRIJKSEL'
+          : 'DEEG OP DE WERKBANK · KLIK = +15% SPANNING';
+
+      let svg = '<svg viewBox="0 0 740 358" role="img" aria-label="Houten bakkerswerkbank met interactief deegstuk, bestelkaart en dekoven">';
+      svg += '<defs>';
+      svg += '<linearGradient id="g3-oak" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E4C7A1"/><stop offset="100%" stop-color="#C9A276"/></linearGradient>';
+      svg += '<radialGradient id="g3-flour" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>';
+      svg += '</defs>';
+
+      svg += '<rect x="0" y="0" width="740" height="358" rx="10" fill="url(#g3-oak)"/>';
+      for (let y = 38; y < 358; y += 44) svg += '<line x1="0" y1="' + y + '" x2="740" y2="' + y + '" stroke="#B2895B" stroke-width="1" opacity="0.4"/>';
+
+      // Werkplank links
+      svg += '<rect x="16" y="16" width="444" height="326" rx="10" fill="#F6EBDC" stroke="#A87E51" stroke-width="2"/>';
+      svg += '<ellipse cx="238" cy="182" rx="198" ry="110" fill="url(#g3-flour)"/>';
+      svg += '<rect x="92" y="28" width="322" height="24" rx="12" fill="#1E293B"/>';
+      svg += '<text x="253" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">' + (isBaked ? (isTrialBake ? 'PROEFBAKRESULTAAT (TELT NIET MEE)' : 'AFGEBAKKEN PRODUCT · BOVENAANZICHT') : actionCue) + '</text>';
+
+      // Rijsmandje linksboven
+      svg += '<circle cx="54" cy="54" r="22" fill="#E3C8A4" stroke="#B0895A" stroke-width="1.5"/>';
+      svg += '<circle cx="54" cy="54" r="16" fill="none" stroke="#C7A57B" stroke-width="1.4" stroke-dasharray="4,2"/>';
+      svg += '<circle cx="54" cy="54" r="10" fill="none" stroke="#C7A57B" stroke-width="1.4"/>';
+
+      // Interactief deegstuk (reageert op actief gereedschap: vormen, snijden of kwasten!)
+      const cx = 238;
+      const cy = 182;
+      svg += '<g class="svg-clickable" data-svg-dough="1" role="button" tabindex="0" aria-label="Bewerk deegstuk met actief gereedschap">';
+      if (shape === 'braid') {
+        for (let k = -2; k <= 2; k++) {
+          const px = cx + k * 34;
+          svg += '<ellipse cx="' + px + '" cy="' + (cy - 6) + '" rx="28" ry="22" transform="rotate(-24 ' + px + ' ' + cy + ')" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.2"/>';
+          svg += '<ellipse cx="' + (px + 9) + '" cy="' + (cy + 8) + '" rx="26" ry="20" transform="rotate(24 ' + (px + 9) + ' ' + cy + ')" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.2"/>';
+        }
+        if (cutPattern === 'egg-wash' && (!isBaked || steamSec === 0)) {
+          svg += '<ellipse cx="' + (cx - 14) + '" cy="' + (cy - 12) + '" rx="46" ry="8" fill="#FFFFFF" opacity="0.38"/>';
+        }
+      } else {
+        svg += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + spreadRx + '" ry="' + spreadRy + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>';
+        svg += '<ellipse cx="' + (cx - 16) + '" cy="' + (cy - spreadRy * 0.35) + '" rx="' + Math.round(spreadRx * 0.55) + '" ry="' + Math.round(spreadRy * 0.25) + '" fill="#FFFFFF" opacity="' + (isBaked ? '0.14' : '0.28') + '"/>';
+      }
+
+      if (torn) {
+        svg += '<path d="M' + (cx - 38) + ' ' + (cy - 16) + ' l12 8 l-8 10 M' + (cx + 26) + ' ' + (cy + 4) + ' l14 10 l-10 8" stroke="#991B1B" stroke-width="2.4" fill="none"/>';
+      }
+
+      const cutColor = isBaked ? '#FEF08A' : '#854D0E';
+      const cutW = isBaked ? (cutAngle === '30' && cutDepth === '10' ? 7.5 : 3.5) : (cutDepth === '20' ? 4.2 : 2.5);
+      if (cutPattern === 'single-arc') {
+        svg += '<path d="M' + (cx - spreadRx + 24) + ' ' + (cy + 6) + ' Q' + cx + ' ' + (cy - 22) + ' ' + (cx + spreadRx - 24) + ' ' + (cy - 4) + '" stroke="' + cutColor + '" stroke-width="' + cutW + '" fill="none" stroke-linecap="round"/>';
+      } else if (cutPattern === 'five-slash') {
+        for (let s = -2; s <= 2; s++) {
+          const sx = cx + s * (spreadRx * 0.32);
+          svg += '<line x1="' + (sx - 16).toFixed(1) + '" y1="' + (cy + 10) + '" x2="' + (sx + 16).toFixed(1) + '" y2="' + (cy - 10) + '" stroke="' + cutColor + '" stroke-width="' + cutW + '" stroke-linecap="round"/>';
+        }
+      } else if (cutPattern === 'cross') {
+        svg += '<line x1="' + (cx - 38) + '" y1="' + cy + '" x2="' + (cx + 38) + '" y2="' + cy + '" stroke="' + cutColor + '" stroke-width="' + cutW + '" stroke-linecap="round"/>';
+        svg += '<line x1="' + cx + '" y1="' + (cy - 24) + '" x2="' + cx + '" y2="' + (cy + 24) + '" stroke="' + cutColor + '" stroke-width="' + cutW + '" stroke-linecap="round"/>';
+      }
+
+      if (sideTear) {
+        svg += '<path d="M' + (cx - 32) + ' ' + (cy + spreadRy - 3) + ' l12 -9 l14 8 l12 -7" stroke="#FEF08A" stroke-width="3" fill="none"/>';
+      }
+      svg += '</g>';
+
+      svg += '<rect x="38" y="302" width="400" height="28" rx="14" fill="#1E293B"/>';
+      svg += '<text x="238" y="320" text-anchor="middle" font-size="11" font-weight="700" fill="#F8FAFC">Spanning: ' + tension + '% · Mes: ' + (cutPattern === 'egg-wash' ? 'Eistrijksel' : cutAngle + '° / ' + cutDepth + ' mm') + ' · ' + ovenTemp + ' °C · ' + steamSec + ' s stoom</text>';
+
+      // Rechtsboven: Realistische Bestelkaart (zonder verklapte oven-/hoekgetallen!)
+      svg += '<rect x="476" y="16" width="248" height="148" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>';
+      svg += '<rect x="556" y="10" width="88" height="14" rx="7" fill="#94A3B8"/>';
+      svg += '<text x="600" y="38" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5A6577">' + C.escHtml(vr.cardNr) + ' · ' + C.escHtml(vr.category.toUpperCase()) + '</text>';
+      svg += '<text x="600" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E293B">' + C.escHtml(vr.product) + '</text>';
+      svg += drawModelIcon(vr, 530, 62);
+      svg += '<text x="600" y="149" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">Kies zelf spanning, mes/glans &amp; ovenstand</text>';
+
+      // Rechtsonder: Dekoven met klikbare handschoen/inschieter-status
+      svg += '<rect x="476" y="176" width="248" height="166" rx="10" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>';
+      svg += '<text x="490" y="195" font-size="10.5" font-weight="700" fill="#FDBA74">DEKOVEN · ' + ovenTemp + ' °C · ' + bakeTime + ' MIN</text>';
+      svg += '<rect x="490" y="203" width="220" height="94" rx="6" fill="#292524" stroke="#57534E" stroke-width="1.5"/>';
+
+      if (steamSec > 0) {
+        svg += '<g class="steam-puff"><circle cx="525" cy="228" r="9" fill="#E2E8F0" opacity="0.35"/><circle cx="545" cy="222" r="12" fill="#E2E8F0" opacity="0.3"/><circle cx="662" cy="226" r="10" fill="#E2E8F0" opacity="0.32"/></g>';
+      }
+
+      if (isBaked) {
+        const domeH = Math.round(44 * scaleH);
+        const baseY = 284;
+        svg += '<path d="M542 ' + baseY + ' Q600 ' + (baseY - domeH * 1.55) + ' 658 ' + baseY + ' Z" fill="#F5E6C8" stroke="' + fill + '" stroke-width="6"/>';
+        const holes = goodBake ? [[582, 264, 5], [602, 252, 7], [618, 266, 4.5], [594, 274, 4]] : [[590, 274, 2.5], [610, 276, 2.5]];
+        holes.forEach(function (h) { svg += '<circle cx="' + h[0] + '" cy="' + h[1] + '" r="' + h[2] + '" fill="#D6C3A3"/>'; });
+      } else {
+        svg += '<rect x="502" y="276" width="196" height="12" rx="2" fill="#92400E" opacity="0.7"/>';
+        svg += '<text x="600" y="248" text-anchor="middle" font-size="11" fill="#E7E5E4">Steenvloer op ' + ovenTemp + ' °C</text>';
+        svg += '<text x="600" y="266" text-anchor="middle" font-size="10" fill="#A8A29E">Stoompuls: ' + steamSec + ' s</text>';
+      }
+
+      // Neutraal klikbaar ovenhandschoen/inschieter-rekje onderin ovenpaneel
+      svg += '<g class="svg-clickable" data-svg-glove="1" role="button" tabindex="0" aria-label="Ovenhandschoen en inschieter pakken">';
+      svg += '<rect x="490" y="304" width="220" height="28" rx="6" fill="' + (safetyChecked ? '#14532D' : '#334155') + '" stroke="' + (safetyChecked ? '#4ADE80' : '#64748B') + '"/>';
+      svg += '<text x="600" y="322" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">' + (safetyChecked ? '✓ Ovenhandschoen &amp; inschieter aan' : 'Rek: Ovenhandschoen &amp; inschieter') + '</text>';
+      svg += '</g>';
+
+      svg += '</svg>';
+      return svg;
+    }
+
+    function render() {
+      const vr = v();
+      const shapeOpts = C.shuffleDeterministic(SHAPE_OPTIONS, variantIdx * 11 + 3);
+      const cutOpts = C.shuffleDeterministic(CUT_OPTIONS, variantIdx * 19 + 7);
+      const shapeOk = shape === vr.expectedShape && tension >= vr.tensionMin && tension <= vr.tensionMax;
+      const cutOk = cutPattern === vr.expectedCut && (!vr.needsCut || (cutAngle === vr.expectedAngle && cutDepth === vr.expectedDepth));
+      const doneSteps = (completed ? 4 : ((shapeOk ? 1 : 0) + (cutOk ? 1 : 0) + (safetyChecked ? 1 : 0)));
+
+      let html = '<div class="workshop-layout">';
+
+      // LINKERKOLOM
+      html += '<div class="workshop-stage">';
+      html += '<div id="g3-banner">' + C.bannerHtml(banner) + '</div>';
+      html += '<div class="svg-workbench">' + buildWorkbenchSvg(vr) + '</div>';
+
+      html += '<div class="tool-tray">';
+      html += '<div class="tool-tray-header"><span>Vakgereedschap (pak op en klik op het deeg of de oven)</span>';
+      html += '<span class="tool-hand-pill">' + (activeTool === 'hands' ? 'In je hand: Vormhanden' : activeTool === 'lame' ? 'In je hand: Lame-mesje' : activeTool === 'brush' ? 'In je hand: Eistrijkselkwast' : 'In je hand: Ovenhandschoen + inschieter') + '</span></div>';
+
+      html += '<div class="tool-buttons" style="margin-bottom:10px;">';
+      html += '<button type="button" class="tool-btn ' + (activeTool === 'hands' ? 'tool-selected' : '') + '" data-g3-tool="hands">Vormhanden</button>';
+      html += '<button type="button" class="tool-btn ' + (activeTool === 'lame' ? 'tool-selected' : '') + '" data-g3-tool="lame">Lame-mesje</button>';
+      html += '<button type="button" class="tool-btn ' + (activeTool === 'brush' ? 'tool-selected' : '') + '" data-g3-tool="brush">Eistrijkselkwast</button>';
+      html += '<button type="button" class="tool-btn ' + (safetyChecked ? 'tool-done' : (activeTool === 'glove' ? 'tool-selected' : '')) + '" id="g3-safety-tool" aria-pressed="' + safetyChecked + '">' + (safetyChecked ? '✓ Ovenhandschoen + inschieter aan' : 'Ovenhandschoen + inschieter') + '</button>';
+      html += '</div>';
+
+      html += '<div class="two-col" style="margin-bottom:10px;">';
+      html += '<div><div style="font-size:0.83rem;font-weight:700;margin-bottom:5px;">1. Vormtechniek &amp; spanning (' + tension + '%)</div>';
+      html += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px;">';
+      shapeOpts.forEach(function (opt) {
+        html += '<button type="button" class="btn ' + (shape === opt.id ? 'btn-primary' : 'btn-secondary') + ' btn-sm" data-g3-shape="' + opt.id + '">' + C.escHtml(opt.label) + '</button>';
+      });
+      html += '</div>';
+      html += '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">';
+      html += '<button type="button" class="btn btn-secondary btn-sm" id="g3-stroke-plus">+15% vormslag</button>';
+      html += '<button type="button" class="btn btn-ghost btn-sm" id="g3-stroke-reset">Ontspan (40%)</button>';
+      html += '</div>';
+      html += '<input id="g3-tension" type="range" min="20" max="100" step="5" value="' + tension + '" aria-label="Deegspanning percentage">';
+      html += '</div>';
+
+      html += '<div><div style="font-size:0.83rem;font-weight:700;margin-bottom:5px;">2. Lame-snede of eistrijksel</div>';
+      html += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px;">';
+      cutOpts.forEach(function (opt) {
+        html += '<button type="button" class="btn ' + (cutPattern === opt.id ? 'btn-primary' : 'btn-secondary') + ' btn-sm" data-g3-cut="' + opt.id + '">' + C.escHtml(opt.label) + '</button>';
+      });
+      html += '</div>';
+      if (cutPattern !== 'egg-wash') {
+        html += '<div style="display:flex;flex-wrap:wrap;gap:8px;">';
+        html += '<select id="g3-angle" class="select-input" style="min-height:38px;flex:1;" aria-label="Meshoek"><option value="90" ' + (cutAngle === '90' ? 'selected' : '') + '>90° loodrecht</option><option value="30" ' + (cutAngle === '30' ? 'selected' : '') + '>30° vlak</option></select>';
+        html += '<select id="g3-depth" class="select-input" style="min-height:38px;flex:1;" aria-label="Snijdiepte"><option value="4" ' + (cutDepth === '4' ? 'selected' : '') + '>4 mm ondiep</option><option value="10" ' + (cutDepth === '10' ? 'selected' : '') + '>10 mm standaard</option><option value="20" ' + (cutDepth === '20' ? 'selected' : '') + '>20 mm diep</option></select>';
+        html += '</div>';
+      } else {
+        html += '<div class="subtle">Eistrijksel geselecteerd — bepaal zelf de juiste oventemperatuur en stoompuls.</div>';
+      }
+      html += '</div></div>';
+
+      html += '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">';
+      html += '<button type="button" class="btn btn-secondary" id="g3-trial-bake">Proefbakken (telt niet mee)</button>';
+      html += '<button type="button" class="btn btn-primary" id="g3-bake">Inschieten &amp; beoordelen</button>';
+      if (bakedResult) html += '<button type="button" class="btn btn-ghost btn-sm" id="g3-edit-again">Terug naar rauw deeg</button>';
+      html += '</div></div></div>';
+
+      // RECHTERKOLOM (zonder voorgekauwde oplossingsgetallen!)
+      html += '<aside class="workshop-rail">';
+
+      html += '<div class="rail-card">';
+      html += '<h2 class="card-title">3. Bestelomschrijving &amp; dekoven</h2>';
+      html += '<p style="margin:0 0 10px 0;font-size:0.88rem;"><strong>' + C.escHtml(vr.product) + ':</strong> ' + C.escHtml(vr.orderBrief) + '</p>';
+      html += '<div class="control-row"><label class="control-label" for="g3-temp"><span>Oventemperatuur</span><strong>' + ovenTemp + ' °C</strong></label><input id="g3-temp" type="range" min="175" max="260" step="5" value="' + ovenTemp + '"></div>';
+      html += '<div class="control-row"><label class="control-label" for="g3-steam"><span>Stoompuls bij inschieten</span><strong>' + steamSec + ' s</strong></label><input id="g3-steam" type="range" min="0" max="16" step="2" value="' + steamSec + '"></div>';
+      html += '<div class="control-row"><label class="control-label" for="g3-time"><span>Baktijd</span><strong>' + bakeTime + ' min</strong></label><input id="g3-time" type="range" min="18" max="42" step="2" value="' + bakeTime + '"></div>';
+      html += '</div>';
+
+      html += '<div class="rail-card">';
+      html += '<div class="rail-stats"><span class="stat-pill">Voortgang: <strong>' + doneSteps + '/4</strong></span><span class="stat-pill">Fouten: <strong data-g3-errors>' + errors + '</strong></span></div>';
+      html += '<div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:' + Math.round((doneSteps / 4) * 100) + '%"></div></div>';
+      html += '<div class="subtle" style="margin-bottom:8px;font-weight:600;">' + C.escHtml(vr.label) + '</div>';
+      html += '<ul class="step-checklist">';
+      html += '<li class="' + (shapeOk ? 'step-done' : 'step-active') + '">' + (shapeOk ? '✓' : '1.') + ' Vormtechniek &amp; oppervlaktespanning</li>';
+      html += '<li class="' + (cutOk ? 'step-done' : '') + '">' + (cutOk ? '✓' : '2.') + ' Afwerking (lame of eistrijksel)</li>';
+      html += '<li class="' + (safetyChecked ? 'step-done' : '') + '">' + (safetyChecked ? '✓' : '3.') + ' Persoonlijke ovenveiligheid gereed</li>';
+      html += '<li class="' + (completed ? 'step-done' : '') + '">' + (completed ? '✓' : '4.') + ' Afgebakken op kwaliteitsnorm</li>';
+      html += '</ul>';
+      html += '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">';
+      html += '<button type="button" class="btn btn-secondary btn-sm" id="g3-new-variant" style="flex:1;">Opnieuw (ander product)</button>';
+      html += '<button type="button" class="btn btn-ghost btn-sm" id="g3-help-btn" aria-expanded="false">Hulp &amp; casusrichtlijnen</button>';
+      html += '</div>';
+      html += '<div class="glossary-panel" id="g3-help-panel" hidden>';
+      html += '<strong>Algemene casusrichtlijnen per categorie (B1-K1-W3, KD p. 8)</strong><ul>';
+      html += '<li><strong>Vloerbrood (batard/baguette):</strong> stevige spanning (65–85%), vlak insnijden (30°, 10 mm), hete vloer (235–250 °C) met stoompuls (8–12 s).</li>';
+      html += '<li><strong>Verrijkt boter-/eideeg (vlechtbrood):</strong> iets rustiger spanning (55–75%), eistrijksel (niet snijden), lagere temperatuur (185–195 °C) en 0 s stoom voor glans.</li>';
+      html += '<li><strong>Baktijd:</strong> licht/dun brood (350 g) ~22–26 min; voller brood (500–650 g) ~28–35 min.</li>';
+      html += '</ul></div>';
+      html += '</div>';
+
+      html += '<div class="safety-strip">' + C.iconSvg('warn') + '<div><strong>Ovenveiligheid &amp; normen:</strong> Gebruik altijd handschoen/inschieter bij hete steenvloer en blijf uit de stoomwolk. Richtlijnen zijn <em>casusgegevens</em> — valideer met docent.</div></div>';
+
+      html += '</aside></div>';
+
+      C.safeMountHtml(root, html);
+      C.bindHintToggles(root);
+      bindEvents();
+    }
+
+    function bindEvents() {
+      const vr = v();
+
+      root.querySelector('#g3-help-btn').addEventListener('click', function (e) {
+        const panel = root.querySelector('#g3-help-panel');
+        const show = panel.hidden;
+        panel.hidden = !show;
+        e.currentTarget.setAttribute('aria-expanded', String(show));
+      });
+
+      root.querySelector('#g3-new-variant').addEventListener('click', function () {
+        variantIdx = (variantIdx + 1) % VARIANTS.length;
+        C.playTone('click');
+        resetState();
+      });
+
+      root.querySelectorAll('[data-g3-tool]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTool = btn.getAttribute('data-g3-tool');
+          C.playTone('click');
+          render();
+        });
+      });
+
+      function toggleSafety() {
+        safetyChecked = !safetyChecked;
+        activeTool = safetyChecked ? 'glove' : 'hands';
+        C.playTone(safetyChecked ? 'ok' : 'click');
+        banner = {
+          kind: safetyChecked ? 'ok' : 'neutral',
+          title: safetyChecked ? 'Ovenhandschoen & inschieter aan' : 'Ovenhandschoen teruggehangen',
+          text: safetyChecked ? 'Je kunt nu veilig proefbakken of definitief inschieten.' : 'Pak eerst ovenhandschoen en inschieter voordat je de ovendeur opent.'
+        };
+        render();
+      }
+      root.querySelector('#g3-safety-tool').addEventListener('click', toggleSafety);
+      const svgGlove = root.querySelector('[data-svg-glove]');
+      if (svgGlove) {
+        svgGlove.addEventListener('click', toggleSafety);
+        svgGlove.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleSafety(); } });
+      }
+
+      // Directe interactie op het SVG-deeg afhankelijk van actief gereedschap (vormen / lame / kwast)!
+      function interactDough(dragDist) {
+        bakedResult = null;
+        if (activeTool === 'lame') {
+          if (dragDist && dragDist > 75) cutPattern = 'single-arc';
+          else cutPattern = cutPattern === 'single-arc' ? 'five-slash' : 'single-arc';
+          C.playTone('click');
+          render();
+        } else if (activeTool === 'brush') {
+          cutPattern = 'egg-wash';
+          C.playTone('click');
+          render();
+        } else {
+          tension = Math.min(100, tension + 15);
+          C.playTone('click');
+          render();
+        }
+      }
+
+      function attachDoughEvents(el) {
+        if (!el) return;
+        let downX = null;
+        el.addEventListener('pointerdown', function (ev) { downX = ev.clientX; });
+        el.addEventListener('pointerup', function (ev) {
+          const dist = downX !== null ? Math.abs(ev.clientX - downX) : 0;
+          downX = null;
+          interactDough(dist);
+        });
+        el.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); interactDough(0); }
+        });
+      }
+
+      attachDoughEvents(root.querySelector('[data-svg-dough]'));
+      root.querySelector('#g3-stroke-plus').addEventListener('click', function () { activeTool = 'hands'; interactDough(0); });
+      root.querySelector('#g3-stroke-reset').addEventListener('click', function () { tension = 40; bakedResult = null; C.playTone('click'); render(); });
+
+      function refreshG3Workbench() {
+        const wb = root.querySelector('.svg-workbench');
+        if (wb) {
+          wb.innerHTML = buildWorkbenchSvg(vr);
+          attachDoughEvents(wb.querySelector('[data-svg-dough]'));
+          const sg = wb.querySelector('[data-svg-glove]');
+          if (sg) sg.addEventListener('click', toggleSafety);
+        }
+        const tLbl = root.querySelector('label[for="g3-temp"] strong'); if (tLbl) tLbl.textContent = ovenTemp + ' °C';
+        const sLbl = root.querySelector('label[for="g3-steam"] strong'); if (sLbl) sLbl.textContent = steamSec + ' s';
+        const mLbl = root.querySelector('label[for="g3-time"] strong'); if (mLbl) mLbl.textContent = bakeTime + ' min';
+      }
+
+      root.querySelector('#g3-tension').addEventListener('input', function (e) { tension = Number(e.target.value); bakedResult = null; refreshG3Workbench(); });
+      root.querySelectorAll('[data-g3-shape]').forEach(function (btn) {
+        btn.addEventListener('click', function () { shape = btn.getAttribute('data-g3-shape'); activeTool = 'hands'; bakedResult = null; C.playTone('click'); render(); });
+      });
+      root.querySelectorAll('[data-g3-cut]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          cutPattern = btn.getAttribute('data-g3-cut');
+          activeTool = cutPattern === 'egg-wash' ? 'brush' : 'lame';
+          bakedResult = null; C.playTone('click'); render();
+        });
+      });
+
+      const angleEl = root.querySelector('#g3-angle');
+      if (angleEl) angleEl.addEventListener('change', function (e) { cutAngle = e.target.value; bakedResult = null; refreshG3Workbench(); });
+      const depthEl = root.querySelector('#g3-depth');
+      if (depthEl) depthEl.addEventListener('change', function (e) { cutDepth = e.target.value; bakedResult = null; refreshG3Workbench(); });
+      root.querySelector('#g3-temp').addEventListener('input', function (e) { ovenTemp = Number(e.target.value); bakedResult = null; refreshG3Workbench(); });
+      root.querySelector('#g3-steam').addEventListener('input', function (e) { steamSec = Number(e.target.value); bakedResult = null; refreshG3Workbench(); });
+      root.querySelector('#g3-time').addEventListener('input', function (e) { bakeTime = Number(e.target.value); bakedResult = null; refreshG3Workbench(); });
+
+      const editAgain = root.querySelector('#g3-edit-again');
+      if (editAgain) editAgain.addEventListener('click', function () { bakedResult = null; render(); });
+
+      root.querySelector('#g3-trial-bake').addEventListener('click', function () {
+        if (!safetyChecked) {
+          C.playTone('hazard');
+          banner = { kind: 'hazard', title: 'Ovenveiligheid geldt ook bij proefbakken', text: 'Pak eerst ovenhandschoen + inschieter uit de gereedschapsbalk of bij de oven (telt bij proefbakken niet als fout).' };
+          render(); return;
+        }
+        const issues = evaluateBake(vr);
+        bakedResult = { issues: issues };
+        isTrialBake = true;
+        C.playTone(issues.length === 0 ? 'ok' : 'click');
+        banner = issues.length === 0
+          ? { kind: 'info', title: 'Proefbrood voldoet aan de bestelkaart!', text: 'Klik op "Inschieten & beoordelen" om definitief af te ronden.' }
+          : { kind: 'info', title: 'Kwaliteitsbeeld proefbrood (' + issues.length + ' afwijking(en))', text: issues.slice(0, 2).map(function (i) { return i.symptom; }).join(' ') + ' (Proefbakken telt niet als fout.)' };
+        render();
+      });
+
+      root.querySelector('#g3-bake').addEventListener('click', function () {
+        if (!safetyChecked) {
+          errors += 1;
+          C.playTone('hazard');
+          banner = {
+            kind: 'hazard',
+            title: 'Verbrandingsgevaar bij dekoven (' + ovenTemp + ' °C)',
+            text: 'Inschieten is geblokkeerd totdat je ovenhandschoen en inschieter hebt aangetrokken.',
+            hint: 'Klik op "Ovenhandschoen + inschieter" in de gereedschapsbalk of op het rekje onder de oven.'
+          };
+          render(); return;
+        }
+        const issues = evaluateBake(vr);
+        bakedResult = { issues: issues };
+        isTrialBake = false;
+        if (issues.length === 0) {
+          completed = true;
+          C.saveProgress('game3', { done: true });
+          C.playTone('ok');
+          banner = {
+            kind: 'ok',
+            title: vr.product + ' volgens kwaliteitsnorm gebakken (B1-K1-W3)',
+            text: 'Vorm, spanning, afwerking, ovenrijs en kruim kloppen volledig met de bestelkaart.'
+          };
+        } else {
+          errors += 1;
+          C.playTone('warn');
+          // Toon eerst het waarneembare bakgebrek; concrete parameterhint achter "Toon hint"!
+          banner = {
+            kind: 'warn',
+            title: issues.length + ' zichtbare bakafwijking(en) — stel diagnose',
+            text: issues.slice(0, 2).map(function (i) { return i.symptom; }).join(' '),
+            hint: issues[0].hint
+          };
+        }
+        render();
+      });
+    }
+
+    resetState();
+  }
+
+  window.BoulangerieGames = window.BoulangerieGames || {};
+  window.BoulangerieGames.game3 = { mount: mountGame3 };
+})();
+
+    document.addEventListener('DOMContentLoaded', function () {
+      window.BoulangerieCore.bindGlobalChrome();
+      window.BoulangerieGames["game3"].mount(document.getElementById('game-root'));
+    });
+  </script>
+</body>
+</html>
