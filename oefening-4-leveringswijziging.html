@@ -1276,28 +1276,35 @@ body.is-embed .app-main {
   const VARIANTS = [
     {
       id: 'A',
-      label: 'Variant A · T65-bloem +60 min vertraagd + spoedorder',
+      label: 'Variant A · T65-bloem +60 min vertraagd + vervroegde spoedorder',
       alertTitle: 'Leveringswijziging 05:15 · Bakkerij De Koornmarkt',
-      alertBody: 'Nieuwe zakken T65 komen 60 min later (06:15). Huidige voorraad T65: 5.000 g (max 20 baguettes). Brasserie De Poort (allergie-eis: gluten, géén sesam/noten) vervroegt 18 baguettes naar 06:30 (totaal: 30 st).',
+      alertBody: 'Nieuwe zakken T65 komen 60 min later (06:15). Huidige voorraad T65: 5.000 g (max 20 baguettes). Brasserie De Poort (allergie-eis: gluten, géén sesam/noten) vervroegt 18 baguettes van 07:30 naar 06:30 (totaal: 30 st).',
       totalOrder: 30,
       urgentNeeded: 18,
       maxBatch1: 20,
       unitName: 'baguettes',
-      // 3 realistische orderkaarten op het werkbord (voorraad én tijd afwegen!)
+      oldPlan: {
+        qty: 30,
+        oldDueMin: 450,     // 07:30
+        oldReadyMin: 435,   // 07:15
+        summary: '1 gang (30 st) voor 07:30'
+      },
+      newDueMin: 390,       // 06:30 (vervroegd!)
+      b1OnTimeMin: 380,     // 06:20 (als Batch 1 <= 20 direct op huidige voorraad)
+      b1DelayedMin: 425,    // 07:05 (als Batch 1 > 20 moet wachten op 06:15-levering -> +35m te laat!)
+      b2ReadyMin: 455,      // 07:35 (na levering 06:15)
       orderCards: [
         { id: 'kadetten', title: '20 Volkoren kadetten', meta: 'Volkoren op voorraad · verwerking 25 min', ok: true, short: '20 kadetten' },
         { id: 'spelt', title: '12 Speltbollen', meta: 'Spelt op voorraad · rijs + bak 75 min', ok: false, why: 'Spelt is op voorraad, maar met 75 min bezet dit de oven wanneer de T65-batch om 06:15 moet starten.' },
         { id: 'desem', title: '16 Desemboules', meta: 'Tarwebloem T65 (8 kg nodig) · tekort vóór 06:15', ok: false, why: 'Onvoldoende T65-bloem aanwezig vóór 06:15; de mengkuip loopt vast.' }
       ],
-      // Collega brengt een concreet alternatief waarvan het etiket geïnspecteerd moet worden!
-      proposalTitle: 'Zak “Bakkerijmix T65-Goud” (magazijn)',
+      proposalTitle: 'Zak “Bakkerijmix T65-Goud”',
       proposalSpec: 'Etiket: Tarwebloem T65 (94%), geroosterde sesamzaadjes (3%), gerstemoutmeel (3%). Klantorder Brasserie De Poort: gluten, géén sesam of noten.',
       proposalHazardWhy: 'Op het etiket staat 3% geroosterde sesam (wettelijk allergeen) terwijl de order van Brasserie De Poort sesamvrij is. Ongemeld gebruik is een HACCP-overtreding!',
-      // 5 gelijkwaardig korte overlegpunten (kies exact de 3 juiste!)
       commItems: [
         { id: 'c-split', text: 'Batch 1 (18–20 st) gereed voor 06:30 bevestigen', ok: true },
         { id: 'c-b2', text: 'Nieuwe levertijd Batch 2 (07:35) aan leidinggevende melden', ok: true },
-        { id: 'c-cool', text: 'Koeltijd desemboule-voordeeg (4 °C) doorgeven aan team', ok: true },
+        { id: 'c-cool', text: 'Koelpositie deegrek in rijsvertrager (4 °C) doorgeven', ok: true },
         { id: 'c-delay', text: 'Spoedorder Brasserie De Poort uitstellen naar 07:35', ok: false },
         { id: 'c-disc', text: 'Zelfstandig 25% korting toezeggen zonder leidinggevende', ok: false }
       ]
@@ -1306,23 +1313,33 @@ body.is-embed .app-main {
       id: 'B',
       label: 'Variant B · Dekoven dek 2 valt 45 min uit + 10 extra pistolets',
       alertTitle: 'Ovenstoring 05:20 · Bakkerij De Koornmarkt',
-      alertBody: 'Dek 2 valt 45 min uit. Dek 1 kan max 24 pistolets per gang bakken (max 250 °C fabrikantnorm). Kantoorgebouw IJ-Dock verhoogt de order naar 30 pistolets (20 st uiterlijk 06:45, rest 07:25).',
+      alertBody: 'Dek 2 valt 45 min uit. Dek 1 kan max 24 pistolets per gang bakken (max 250 °C norm). Kantoorgebouw IJ-Dock verhoogt naar 30 pistolets en vervroegt 20 st van 07:15 naar 06:45 (rest 07:25).',
       totalOrder: 30,
       urgentNeeded: 20,
       maxBatch1: 24,
       unitName: 'pistolets',
+      oldPlan: {
+        qty: 20,
+        oldDueMin: 435,     // 07:15
+        oldReadyMin: 425,   // 07:05
+        summary: '20 pistolets op dek 2 voor 07:15'
+      },
+      newDueMin: 405,       // 06:45
+      b1OnTimeMin: 395,     // 06:35
+      b1DelayedMin: 435,    // 07:15 (+30m te laat!)
+      b2ReadyMin: 440,      // 07:20
       orderCards: [
         { id: 'voorb', title: 'Koud afwerk- & snijwerk', meta: 'Geen oven nodig · direct 30 min productief', ok: true, short: 'Koud afwerkwerk' },
         { id: 'vloer', title: '14 Grote landbroden', meta: 'Vraagt 40 min op dek 1 · blokkeert spoedgang', ok: false, why: 'Dek 1 is nodig voor de 06:45-spoedorder; extra ovenbatches vertragen IJ-Dock.' },
         { id: 'proppen', title: 'Alle 30 pistolets in 1 gang', meta: 'Dekcapaciteit dek 1 is max 24 stuks', ok: false, why: 'Overbelading op dek 1 geeft vervorming, kleffe vlakken en ongelijke garing.' }
       ],
-      proposalTitle: '“Snelbak-noodstand dek 1” (collega)',
+      proposalTitle: '“Snelbak-noodstand dek 1”',
       proposalSpec: 'Instelling: Thermostaat naar 285 °C (boven max 250 °C) met ovendeur op kier om 8 min in te halen.',
       proposalHazardWhy: '285 °C overschrijdt de maximale werktemperatuur en een geopende ovendeur veroorzaakt direct brand-/verbrandingsgevaar plus verbrande korst met rauwe kern!',
       commItems: [
         { id: 'c-split', text: 'Storingsmelding dek 2 doorgeven aan leidinggevende', ok: true },
         { id: 'c-b2', text: 'Splitsing dek 1 (20+ st om 06:45, rest 07:20) bevestigen', ok: true },
-        { id: 'c-cool', text: 'Gekoelde plaat voor gang 2 (4 °C) doorgeven aan collega', ok: true },
+        { id: 'c-cool', text: 'Gekoeld deegrek voor gang 2 (4 °C) doorgeven aan collega', ok: true },
         { id: 'c-early', text: 'Pistolets 6 min korter bakken om wachttijd te besparen', ok: false },
         { id: 'c-wait', text: 'Gehele levering stilzetten tot monteur klaar is', ok: false }
       ]
@@ -1331,11 +1348,21 @@ body.is-embed .app-main {
       id: 'C',
       label: 'Variant C · Verlate desemlevering + vervroegde hotelorder',
       alertTitle: 'Leveringswijziging 05:10 · Bakkerij De Koornmarkt',
-      alertBody: 'Vloeibare desemstarter komt 50 min later. Eigen moederdesem volstaat voor max 14 landbroden (totaal nodig: 24 st). Hotel Vondelpark (allergie-eis: geen noten/lupine) vervroegt 12 landbroden naar 06:50.',
+      alertBody: 'Vloeibare desemstarter komt 50 min later. Eigen moederdesem volstaat voor max 14 landbroden (totaal: 24 st). Hotel Vondelpark (allergie-eis: geen noten/lupine) vervroegt 12 broden van 07:20 naar 06:50.',
       totalOrder: 24,
       urgentNeeded: 12,
       maxBatch1: 14,
       unitName: 'landbroden',
+      oldPlan: {
+        qty: 24,
+        oldDueMin: 440,     // 07:20
+        oldReadyMin: 430,   // 07:10
+        summary: '24 landbroden in 1 gang voor 07:20'
+      },
+      newDueMin: 410,       // 06:50
+      b1OnTimeMin: 400,     // 06:40
+      b1DelayedMin: 445,    // 07:25 (+35m te laat!)
+      b2ReadyMin: 470,      // 07:50
       orderCards: [
         { id: 'kleinbrood', title: '24 Gist-kleinbroodjes', meta: 'Gist & bloem op voorraad · verwerking 25 min', ok: true, short: '24 kleinbroodjes' },
         { id: 'brioche', title: '16 Brioche-buns', meta: 'Op voorraad · 80 min narijs (botst met levering)', ok: false, why: 'Lange narijs van 80 min verdringt het tijdslot van Batch 2 ná de starterlevering.' },
@@ -1347,19 +1374,44 @@ body.is-embed .app-main {
       commItems: [
         { id: 'c-split', text: 'Batch 1 (12–14 st) op tijd voor 06:50 bevestigen', ok: true },
         { id: 'c-b2', text: 'Verlate levering Batch 2 (07:50) met leidinggevende afstemmen', ok: true },
-        { id: 'c-cool', text: 'Afgedekt voordeeg in koelcel (4 °C) melden aan team', ok: true },
+        { id: 'c-cool', text: 'Afgedekt deegrek in rijsvertrager (4 °C) melden aan team', ok: true },
         { id: 'c-drop', text: 'Batch 2 zonder overleg schrappen van de daglijst', ok: false },
         { id: 'c-quiet', text: 'Alleen zelf oplossen zonder de winkel te informeren', ok: false }
       ]
     }
   ];
 
-  // 3 neutrale bakkerijzones voor wachtend deeg (geen verklappende labels!)
+  // 4 vloerzones: Werkbank (startpositie 22 °C) + 3 neutrale klimaatcellen
   const ZONES = [
-    { id: 'koeling', name: 'Rijsvertrager', temp: '4 °C', preview: '60 min prognose: fermentatie gecontroleerd vertraagd, direct verwerkbaar.', ok: true },
-    { id: 'rijskast', name: 'Rijskast', temp: '28 °C', preview: '60 min prognose: versnelde gisting → overrijs en inzakken bij insnijden.', ok: false, why: 'In de warme rijskast (28 °C) loopt de gisting 60 min door → overrijs.' },
-    { id: 'vriezer', name: 'Vriescel', temp: '−18 °C', preview: '60 min prognose: deeg bevriest gedeeltelijk → +90 min ontdooitijd verstoort planning.', ok: false, why: 'De vriescel (−18 °C) bevriest het deeg, waardoor ontdooien de hele ochtendplanning ontregelt.' }
+    {
+      id: 'werkbank', name: 'Werkbank (start)', short: 'Werkbank', temp: '22 °C',
+      riseStart: 45, riseEnd: 95, statusSym: '⚠', statusShort: '95% · Te snel (kamertemp.)',
+      preview: 'Op de werkbank (22 °C) rijst het deeg 60 min door naar 95% → onbeheersbare rijs vóór Batch 2.',
+      ok: false, why: 'Op de werkbank (22 °C) loopt de gisting tijdens de wachttijd te ver door (95%). Verplaats het deegrek naar een geschikte klimaatcel.'
+    },
+    {
+      id: 'koeling', name: 'Rijsvertrager', short: 'Rijsvertrager', temp: '4 °C',
+      riseStart: 45, riseEnd: 52, statusSym: '✓', statusShort: '52% · Stabiel (+7%)',
+      preview: 'In de rijsvertrager (4 °C) vertraagt de rijs naar 52% → stabiel en direct verwerkbaar na levering.',
+      ok: true
+    },
+    {
+      id: 'rijskast', name: 'Rijskast', short: 'Rijskast', temp: '28 °C',
+      riseStart: 45, riseEnd: 135, statusSym: '✕', statusShort: '135% · OVERRIJS',
+      preview: 'In de rijskast (28 °C) schiet de rijs door naar 135% → overrijs en inzakken bij het insnijden.',
+      ok: false, why: 'In de warme rijskast (28 °C) loopt de gisting 60 min vol door (135%) → overrijs en ingezakte deegstukken.'
+    },
+    {
+      id: 'vriezer', name: 'Vriescel', short: 'Vriescel', temp: '−18 °C',
+      riseStart: 45, riseEnd: 30, statusSym: '✕', statusShort: '30% · BEVROREN (+90m)',
+      preview: 'In de vriescel (−18 °C) bevriest de buitenlaag → +90 min ontdooitijd zet Batch 2 op vertraging.',
+      ok: false, why: 'De vriescel (−18 °C) bevriest het deeg, waardoor +90 min ontdooien de ochtendplanning ontregelt.'
+    }
   ];
+
+  function fmtTime(mins) {
+    return String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+  }
 
   function mountGame4(root) {
     const C = window.BoulangerieCore;
@@ -1368,7 +1420,7 @@ body.is-embed .app-main {
     let batch1 = 0;
     let batch2 = 0;
     let pullChoice = null;
-    let zoneChoice = null; // 'koeling' | 'rijskast' | 'vriezer'
+    let zoneChoice = 'werkbank'; // Deegrek staat bij start zichtbaar op de werkbank (22 °C)
     let specInspected = false;
     let proposalDecision = null; // 'allow' | 'reject'
     let commSelected = {};
@@ -1383,7 +1435,7 @@ body.is-embed .app-main {
       batch1 = vr.totalOrder;
       batch2 = 0;
       pullChoice = null;
-      zoneChoice = null;
+      zoneChoice = 'werkbank';
       specInspected = false;
       proposalDecision = null;
       commSelected = {};
@@ -1391,7 +1443,7 @@ body.is-embed .app-main {
       banner = {
         kind: 'neutral',
         title: vr.alertTitle,
-        text: 'Herverdeel Batch 1 & 2, kies een passende order uit het orderbord, verplaats het deegrek naar 1 van de 3 zones, inspecteer het noodvoorstel en stel de teammelding samen.'
+        text: 'De afhaaltijd is vervroegd! De oude planning blijft linksboven bewaard. Splits Batch 1 & 2 om de te late levering te herstellen, verplaats het deegrek op de bakkerijvloer en controleer etiket en teammelding.'
       };
       render();
     }
@@ -1409,72 +1461,256 @@ body.is-embed .app-main {
       });
     }
 
+    function drawDoughRackSvg(cx, topY, zoneId) {
+      // Getekend verrijdbaar deegrek met 3 lagen deeg waarvan het volume zichtbaar meebeweegt met de rijsvoortgang!
+      let s = '<g aria-label="Verrijdbaar deegrek">';
+      // Frame van het rek
+      s += '<rect x="' + (cx - 46) + '" y="' + topY + '" width="92" height="72" rx="4" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>';
+      s += '<line x1="' + (cx - 42) + '" y1="' + topY + '" x2="' + (cx - 42) + '" y2="' + (topY + 72) + '" stroke="#475569" stroke-width="2"/>';
+      s += '<line x1="' + (cx + 42) + '" y1="' + topY + '" x2="' + (cx + 42) + '" y2="' + (topY + 72) + '" stroke="#475569" stroke-width="2"/>';
+      // 3 bakplaten + deegstukken afhankelijk van zone
+      for (let r = 0; r < 3; r++) {
+        const sy = topY + 21 + r * 22;
+        s += '<line x1="' + (cx - 42) + '" y1="' + sy + '" x2="' + (cx + 42) + '" y2="' + sy + '" stroke="#64748B" stroke-width="2.2"/>';
+        for (let d = 0; d < 3; d++) {
+          const dx = cx - 26 + d * 26;
+          if (zoneId === 'koeling') {
+            // Strak, gecontroleerd deeg (52%)
+            s += '<ellipse cx="' + dx + '" cy="' + (sy - 6) + '" rx="9.5" ry="5.5" fill="#F3E5C8" stroke="#854D0E" stroke-width="1.2"/>';
+          } else if (zoneId === 'rijskast') {
+            // Overrijs: opgezwollen / over de rand gezakt (135%)
+            s += '<path d="M' + (dx - 12) + ' ' + (sy - 1) + ' Q' + (dx - 13) + ' ' + (sy - 14) + ' ' + dx + ' ' + (sy - 10) + ' Q' + (dx + 13) + ' ' + (sy - 14) + ' ' + (dx + 12) + ' ' + (sy - 1) + ' Z" fill="#FDE68A" stroke="#991B1B" stroke-width="1.3"/>';
+          } else if (zoneId === 'vriezer') {
+            // Bevroren: plat + ijskristal
+            s += '<ellipse cx="' + dx + '" cy="' + (sy - 4) + '" rx="9" ry="3.5" fill="#DBEAFE" stroke="#1E40AF" stroke-width="1.2"/>';
+            s += '<text x="' + dx + '" y="' + (sy - 9) + '" text-anchor="middle" font-size="7.5" fill="#1E40AF" font-weight="700">❄</text>';
+          } else {
+            // Werkbank 22 °C: snel groeiend, onrustig (95%)
+            s += '<ellipse cx="' + dx + '" cy="' + (sy - 8) + '" rx="11" ry="7.2" fill="#FEF08A" stroke="#B45309" stroke-width="1.2"/>';
+          }
+        }
+      }
+      // Zwenkwielen onder het deegrek
+      s += '<circle cx="' + (cx - 33) + '" cy="' + (topY + 77) + '" r="4.5" fill="#1E293B"/>';
+      s += '<circle cx="' + (cx + 33) + '" cy="' + (topY + 77) + '" r="4.5" fill="#1E293B"/>';
+      // Labelplaatje op het rek
+      s += '<rect x="' + (cx - 34) + '" y="' + (topY - 11) + '" width="68" height="14" rx="3" fill="#1D4ED8"/>';
+      s += '<text x="' + cx + '" y="' + (topY - 1.5) + '" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">DEEGREK ●</text>';
+      s += '</g>';
+      return s;
+    }
+
     function buildFloorplanSvg(vr) {
       const b1Valid = batch1 >= vr.urgentNeeded && batch1 <= vr.maxBatch1;
       const sumOk = (batch1 + batch2) === vr.totalOrder;
       const splitOk = b1Valid && sumOk;
       const pullObj = vr.orderCards.find(function (c) { return c.id === pullChoice; });
-      const zoneObj = ZONES.find(function (z) { return z.id === zoneChoice; });
+      const zoneObj = ZONES.find(function (z) { return z.id === zoneChoice; }) || ZONES[0];
       const safetyHazard = proposalDecision === 'allow';
       const safetyOk = proposalDecision === 'reject';
       const commOk = commIsCorrect(vr);
-      const capPct = Math.min(130, Math.round((batch1 / vr.maxBatch1) * 100));
 
-      let svg = '<svg viewBox="0 0 740 364" role="img" aria-label="Interactieve bakkerijplattegrond met voorraad, batchkratten, 3 klimaatcellen en teamoverleg">';
-      svg += '<rect x="0" y="0" width="740" height="364" rx="10" fill="#E8EEF5"/>';
-      for (let gx = 44; gx < 740; gx += 44) svg += '<line x1="' + gx + '" y1="0" x2="' + gx + '" y2="364" stroke="#FFFFFF" stroke-width="1" opacity="0.65"/>';
-      for (let gy = 44; gy < 364; gy += 44) svg += '<line x1="0" y1="' + gy + '" x2="740" y2="' + gy + '" stroke="#FFFFFF" stroke-width="1" opacity="0.65"/>';
+      // Bereken live levertijd Batch 1 t.o.v. gewijzigde afhaaltijd!
+      const b1TooBig = batch1 > vr.maxBatch1;
+      const b1TooSmall = batch1 < vr.urgentNeeded;
+      const b1ReadyMin = b1TooBig ? vr.b1DelayedMin : vr.b1OnTimeMin;
+      const b1LateMin = b1ReadyMin - vr.newDueMin; // >0 = te laat!
+      const b2ExtraFreeze = zoneChoice === 'vriezer' ? 90 : 0;
+      const b2ReadyMin = vr.b2ReadyMin + b2ExtraFreeze;
 
-      // STATION 1: Voorraad & Noodvoorstel-inspectie
-      svg += '<rect x="16" y="14" width="340" height="156" rx="10" fill="#FFFFFF" stroke="' + (safetyHazard ? '#991B1B' : (safetyOk && b1Valid ? '#15803D' : '#94A3B8')) + '" stroke-width="' + (safetyHazard ? '2.8' : '1.8') + '"/>';
-      svg += '<rect x="16" y="14" width="340" height="27" rx="10" fill="#1E293B"/>';
-      svg += '<text x="28" y="32" font-size="10.8" font-weight="700" fill="#FFFFFF">STATION 1 · VOORRAAD &amp; NOODVOORSTEL</text>';
-      svg += '<text x="28" y="61" font-size="11.2" fill="#36404D">Batch 1: <tspan font-weight="700">' + batch1 + ' ' + C.escHtml(vr.unitName) + '</tspan> (spoed ' + vr.urgentNeeded + ' · max ' + vr.maxBatch1 + ')</text>';
-      svg += '<rect x="28" y="70" width="314" height="15" rx="7" fill="#E2E8F0"/>';
-      svg += '<rect x="28" y="70" width="' + Math.min(314, Math.round((batch1 / vr.maxBatch1) * 314)) + '" height="15" rx="7" fill="' + (batch1 > vr.maxBatch1 ? '#B91C1C' : (batch1 >= vr.urgentNeeded ? '#15803D' : '#D97706')) + '"/>';
-      svg += '<text x="28" y="102" font-size="10.2" font-weight="700" fill="' + (b1Valid ? '#14532D' : '#991B1B') + '">' + (batch1 > vr.maxBatch1 ? '▲ Overcapaciteit (' + capPct + '%): splits in Batch 1 &amp; 2' : (batch1 < vr.urgentNeeded ? '▲ Te weinig voor spoedorder (' + vr.urgentNeeded + ' st)' : '✓ Spoedorder binnen capaciteit')) + '</text>';
+      const W = 760;
+      const H = 420;
+      // Tijdschaal voor de bovenste vergelijkingsbalk: 05:00 (300) t/m 08:20 (500)
+      const tMin = 300;
+      const tMax = 500;
+      const tlLeft = 342;
+      const tlW = 392;
+      function tx(m) {
+        return tlLeft + Math.max(0, Math.min(1, (m - tMin) / (tMax - tMin))) * tlW;
+      }
 
-      svg += '<rect x="28" y="114" width="314" height="44" rx="6" fill="' + (safetyHazard ? '#FEF2F2' : (safetyOk ? '#ECFDF3' : '#F8FAFC')) + '" stroke="' + (safetyHazard ? '#991B1B' : (safetyOk ? '#15803D' : '#CBD5E1')) + '"/>';
-      svg += '<text x="38" y="132" font-size="10.5" font-weight="700" fill="' + (safetyHazard ? '#991B1B' : (safetyOk ? '#14532D' : '#36404D')) + '">' + C.escHtml(vr.proposalTitle) + '</text>';
-      svg += '<text x="38" y="148" font-size="9.8" fill="#5A6577">' + (safetyHazard ? 'GEBLOKKEERD op HACCP/veiligheid!' : (safetyOk ? '✓ Afgewezen op basis van etiket/norm' : (specInspected ? 'Etiket geopend — neem een besluit ↓' : 'Inspecteer eerst etiket/specificatie ↓'))) + '</text>';
+      let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Bakkerijvloer met bewaarde oude planning, gewijzigde afhaaltijd, verplaatsbaar deegrek en live rijsvoortgang">';
+      svg += '<defs>';
+      svg += '<pattern id="g4-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#7F1D1D"/><line x1="0" y1="0" x2="0" y2="8" stroke="#B91C1C" stroke-width="3.2"/></pattern>';
+      svg += '<pattern id="g4-hatch-warn" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#92400E"/><line x1="0" y1="0" x2="0" y2="8" stroke="#B45309" stroke-width="3"/></pattern>';
+      svg += '<linearGradient id="g4-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E2C299"/><stop offset="100%" stop-color="#C39869"/></linearGradient>';
+      svg += '</defs>';
 
-      // STATION 2: Batchkratten & Routing
-      svg += '<rect x="384" y="14" width="340" height="156" rx="10" fill="#FFFFFF" stroke="' + (splitOk && pullObj && pullObj.ok ? '#15803D' : '#94A3B8') + '" stroke-width="1.8"/>';
-      svg += '<rect x="384" y="14" width="340" height="27" rx="10" fill="#1E293B"/>';
-      svg += '<text x="396" y="32" font-size="10.8" font-weight="700" fill="#FFFFFF">STATION 2 · BATCHKRATTEN &amp; ORDERBORD</text>';
-      svg += '<rect x="398" y="54" width="146" height="58" rx="6" fill="' + (b1Valid ? '#ECFDF3' : '#FEF2F2') + '" stroke="' + (b1Valid ? '#15803D' : '#B91C1C') + '" stroke-width="1.5"/>';
-      svg += '<text x="471" y="73" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">KRAT BATCH 1</text>';
-      svg += '<text x="471" y="98" text-anchor="middle" font-size="20" font-weight="700" fill="' + (b1Valid ? '#14532D' : '#991B1B') + '">' + batch1 + ' st</text>';
-      svg += '<rect x="560" y="54" width="148" height="58" rx="6" fill="' + (sumOk ? '#EFF6FF' : '#FFFBEB') + '" stroke="' + (sumOk ? '#1D4ED8' : '#B45309') + '" stroke-width="1.5"/>';
-      svg += '<text x="634" y="73" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">KRAT BATCH 2</text>';
-      svg += '<text x="634" y="98" text-anchor="middle" font-size="20" font-weight="700" fill="' + (sumOk ? '#1E3A8A' : '#78350F') + '">' + batch2 + ' st</text>';
-      svg += '<rect x="398" y="122" width="310" height="36" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>';
-      svg += '<text x="410" y="144" font-size="10.5" fill="#36404D">Totaal: <tspan font-weight="700">' + (batch1 + batch2) + '/' + vr.totalOrder + ' st</tspan> · Vooruit: <tspan font-weight="700">' + (pullObj ? C.escHtml(pullObj.title) : 'nog geen order gekozen') + '</tspan></text>';
+      // Tegelvloer achtergrond
+      svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="10" fill="#E6EDF4"/>';
+      for (let gx = 38; gx < W; gx += 38) svg += '<line x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + H + '" stroke="#FFFFFF" stroke-width="1" opacity="0.65"/>';
+      for (let gy = 38; gy < H; gy += 38) svg += '<line x1="0" y1="' + gy + '" x2="' + W + '" y2="' + gy + '" stroke="#FFFFFF" stroke-width="1" opacity="0.65"/>';
 
-      // STATION 3: 3 NEUTRALE KLIMAATZONES OM DEEGREK NAAR TE VERPLAATSEN!
-      svg += '<rect x="16" y="186" width="464" height="164" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>';
-      svg += '<rect x="16" y="186" width="464" height="27" rx="10" fill="#36404D"/>';
-      svg += '<text x="28" y="204" font-size="10.5" font-weight="700" fill="#FFFFFF">STATION 3 · KLIK EEN ZONE OM HET WACHTENDE DEEGREK TE PLAATSEN</text>';
+      // ================================================================
+      // BOVENSTE DEEL: BEWAARDE OUDE PLANNING vs. GEWIJZIGDE AFHAALTIJD
+      // ================================================================
+      // Links: OUDE PLANNING (altijd zichtbaar en bewaard!)
+      svg += '<rect x="12" y="10" width="252" height="106" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>';
+      svg += '<rect x="12" y="10" width="252" height="24" rx="8" fill="#334155"/>';
+      svg += '<text x="22" y="26" font-size="9.8" font-weight="700" fill="#FFFFFF">OUDE PLANNING (BEWAARD)</text>';
+      svg += '<text x="22" y="48" font-size="9.8" font-weight="700" fill="#36404D">' + C.escHtml(vr.oldPlan.summary) + '</text>';
+      svg += '<text x="22" y="63" font-size="9.2" fill="#475569">Oude afhaal: <tspan font-weight="700">' + fmtTime(vr.oldPlan.oldDueMin) + '</tspan> · Klaar: <tspan font-weight="700">' + fmtTime(vr.oldPlan.oldReadyMin) + ' ✓</tspan></text>';
+      svg += '<line x1="22" y1="71" x2="254" y2="71" stroke="#E2E8F0"/>';
+      svg += '<rect x="20" y="77" width="236" height="31" rx="5" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2"/>';
+      svg += '<text x="28" y="90" font-size="9.2" font-weight="700" fill="#78350F">⚠ Gewijzigde afhaal: ' + fmtTime(vr.oldPlan.oldDueMin) + ' → ' + fmtTime(vr.newDueMin) + '</text>';
+      svg += '<text x="28" y="102" font-size="8.6" fill="#78350F">Spoed: ' + vr.urgentNeeded + ' st · Max direct: ' + vr.maxBatch1 + ' st · Totaal ' + vr.totalOrder + ' st</text>';
 
-      ZONES.forEach(function (z, idx) {
-        const zx = 28 + idx * 148;
-        const sel = zoneChoice === z.id;
-        svg += '<g class="svg-clickable" data-svg-zone="' + z.id + '" role="button" tabindex="0" aria-label="Plaats deegrek in ' + z.name + ' (' + z.temp + ')">';
-        svg += '<rect x="' + zx + '" y="224" width="138" height="84" rx="7" fill="' + (sel ? '#EFF6FF' : '#F8FAFC') + '" stroke="' + (sel ? '#1D4ED8' : '#CBD5E1') + '" stroke-width="' + (sel ? '2.5' : '1.4') + '"/>';
-        svg += '<text x="' + (zx + 69) + '" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">' + C.escHtml(z.name) + '</text>';
-        svg += '<text x="' + (zx + 69) + '" y="272" text-anchor="middle" font-family="monospace" font-size="19" font-weight="700" fill="#1E293B">' + C.escHtml(z.temp) + '</text>';
-        svg += '<text x="' + (zx + 69) + '" y="295" text-anchor="middle" font-size="10" font-weight="700" fill="' + (sel ? '#1D4ED8' : '#64748B') + '">' + (sel ? '● Deegrek hier' : 'Klik om te plaatsen') + '</text>';
+      // Rechts: LIVE TIJDLIJN BIJGESTUURDE PLANNING (toont te late levering & herstel!)
+      svg += '<rect x="272" y="10" width="476" height="106" rx="8" fill="#FFFFFF" stroke="' + (splitOk && b1LateMin <= 0 ? '#15803D' : '#991B1B') + '" stroke-width="1.8"/>';
+      svg += '<rect x="272" y="10" width="476" height="24" rx="8" fill="#1E293B"/>';
+      svg += '<text x="282" y="26" font-size="9.8" font-weight="700" fill="#FFFFFF">BIJGESTUURDE PLANNING · ⚐ NIEUWE AFHAAL ' + fmtTime(vr.newDueMin) + '</text>';
+      const topStatus = b1TooBig
+        ? ('⚠ +' + b1LateMin + 'm TE LAAT')
+        : (b1TooSmall ? '⚠ SPOED TEKORT' : (!sumOk ? '⚠ TOTAAL ≠ ' + vr.totalOrder : '✓ OP TIJD HERSTELD'));
+      svg += '<text x="738" y="26" text-anchor="end" font-size="9.5" font-weight="700" fill="' + (splitOk ? '#86EFAC' : '#FCA5A5') + '">' + C.escHtml(topStatus) + '</text>';
+
+      // Tijdgrid 05:00..08:00
+      for (let m = 300; m <= 480; m += 60) {
+        const gx = tx(m);
+        svg += '<line x1="' + gx.toFixed(1) + '" y1="45" x2="' + gx.toFixed(1) + '" y2="108" stroke="#E2E8F0" stroke-width="1"/>';
+        svg += '<text x="' + gx.toFixed(1) + '" y="43" text-anchor="middle" font-size="8.6" font-weight="700" fill="#64748B">' + fmtTime(m) + '</text>';
+      }
+      // Oude afhaal stippellijn (bewaard!)
+      const oldDueX = tx(vr.oldPlan.oldDueMin);
+      svg += '<line x1="' + oldDueX.toFixed(1) + '" y1="45" x2="' + oldDueX.toFixed(1) + '" y2="108" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3,2"/>';
+      svg += '<text x="' + (oldDueX + 3).toFixed(1) + '" y="54" font-size="8" font-weight="700" fill="#64748B">Oud ' + fmtTime(vr.oldPlan.oldDueMin) + '</text>';
+
+      // Nieuwe afhaal vlaglijn
+      const newDueX = tx(vr.newDueMin);
+      svg += '<line x1="' + newDueX.toFixed(1) + '" y1="45" x2="' + newDueX.toFixed(1) + '" y2="108" stroke="' + (b1LateMin > 0 || b1TooSmall ? '#991B1B' : '#14532D') + '" stroke-width="2.2"/>';
+      svg += '<text x="' + (newDueX + 3).toFixed(1) + '" y="54" font-size="8.2" font-weight="700" fill="' + (b1LateMin > 0 || b1TooSmall ? '#991B1B' : '#14532D') + '">⚐ ' + fmtTime(vr.newDueMin) + '</text>';
+
+      // Balk 1: Batch 1
+      svg += '<text x="282" y="73" font-size="9.5" font-weight="700" fill="#36404D">Batch 1</text>';
+      const b1StartX = tx(b1TooBig ? 360 : 320);
+      const b1EndX = tx(b1ReadyMin);
+      const b1BarW = Math.max(128, b1EndX - b1StartX);
+      const b1Fill = b1TooBig ? 'url(#g4-hatch)' : (b1TooSmall ? 'url(#g4-hatch-warn)' : '#15803D');
+      const b1Txt = b1TooBig
+        ? ('⚠ ' + batch1 + ' st · ' + fmtTime(b1ReadyMin) + ' (+' + b1LateMin + 'm)')
+        : (b1TooSmall ? ('⚠ ' + batch1 + '/' + vr.urgentNeeded + ' st TEKORT') : ('✓ ' + batch1 + ' st · klaar ' + fmtTime(b1ReadyMin)));
+      svg += '<rect x="' + b1StartX.toFixed(1) + '" y="59" width="' + Math.min(tlLeft + tlW - b1StartX, b1BarW).toFixed(1) + '" height="20" rx="4" fill="' + b1Fill + '" stroke="#1E293B" stroke-width="0.9"/>';
+      svg += '<text x="' + (b1StartX + Math.min(tlLeft + tlW - b1StartX, b1BarW) / 2).toFixed(1) + '" y="72.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FFFFFF">' + C.escHtml(b1Txt) + '</text>';
+
+      // Balk 2: Tussendoor + Batch 2
+      svg += '<text x="282" y="99" font-size="9.5" font-weight="700" fill="#36404D">Batch 2</text>';
+      if (pullObj) {
+        const px1 = tx(320);
+        const px2 = tx(pullObj.ok ? 360 : 410);
+        svg += '<rect x="' + px1.toFixed(1) + '" y="85" width="' + Math.max(58, px2 - px1).toFixed(1) + '" height="19" rx="4" fill="' + (pullObj.ok ? '#1D4ED8' : 'url(#g4-hatch-warn)') + '"/>';
+        svg += '<text x="' + ((px1 + Math.max(px1 + 58, px2)) / 2).toFixed(1) + '" y="97.5" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">' + (pullObj.ok ? '✓ ' : '⚠ ') + C.escHtml(pullObj.short) + '</text>';
+      }
+      if (batch2 > 0) {
+        const b2StartX = tx(395);
+        const b2EndX = tx(Math.min(498, b2ReadyMin));
+        const b2W = Math.max(92, b2EndX - b2StartX);
+        const b2Bad = zoneChoice === 'rijskast' || zoneChoice === 'vriezer' || !sumOk;
+        const b2Fill = b2Bad ? 'url(#g4-hatch)' : '#0F766E';
+        const b2Lbl = zoneChoice === 'rijskast'
+          ? ('✕ ' + batch2 + ' st OVERRIJS')
+          : (zoneChoice === 'vriezer' ? ('✕ ' + batch2 + ' st BEVROREN') : ((sumOk ? '✓ ' : '⚠ ') + batch2 + ' st · ' + fmtTime(vr.b2ReadyMin)));
+        svg += '<rect x="' + b2StartX.toFixed(1) + '" y="85" width="' + Math.min(tlLeft + tlW - b2StartX, b2W).toFixed(1) + '" height="19" rx="4" fill="' + b2Fill + '"/>';
+        svg += '<text x="' + (b2StartX + Math.min(tlLeft + tlW - b2StartX, b2W) / 2).toFixed(1) + '" y="97.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFFFFF">' + C.escHtml(b2Lbl) + '</text>';
+      } else {
+        svg += '<text x="' + tx(400).toFixed(1) + '" y="98" font-size="8.6" font-weight="600" fill="#64748B">0 st — schuif teveel uit Batch 1 naar Batch 2</text>';
+      }
+
+      // ================================================================
+      // MIDDEN: GETEKENDE BAKKERIJVLOER MET 4 ZONES & VERPLAATSBAAR DEEGREK
+      // ================================================================
+      svg += '<rect x="12" y="124" width="736" height="218" rx="9" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>';
+      svg += '<rect x="12" y="124" width="736" height="24" rx="9" fill="#36404D"/>';
+      svg += '<text x="24" y="140" font-size="10" font-weight="700" fill="#FFFFFF">BAKKERIJVLOER · KLIK EEN ZONE OM HET DEEGREK TE VERPLAATSEN EN RIJSVOORTGANG TE ZIEN</text>';
+
+      // Vloer-looproute indicator (van Werkbank naar huidige positie deegrek!)
+      const zoneBoxes = [
+        { id: 'werkbank', x: 22, w: 170, bg: '#FEF9EE', header: '#92400E', desc: 'Kamertemp. · start 05:15' },
+        { id: 'koeling', x: 202, w: 172, bg: '#EFF6FF', header: '#1E3A8A', desc: 'Gekoelde cel · 4 °C' },
+        { id: 'rijskast', x: 384, w: 172, bg: '#FFF7ED', header: '#9A3412', desc: 'Warme kast · 75% RV' },
+        { id: 'vriezer', x: 566, w: 172, bg: '#F1F5F9', header: '#1E293B', desc: 'Diepvries · −18 °C' }
+      ];
+
+      const activeBox = zoneBoxes.find(function (b) { return b.id === zoneChoice; }) || zoneBoxes[0];
+      if (zoneChoice !== 'werkbank') {
+        const startX = zoneBoxes[0].x + zoneBoxes[0].w / 2;
+        const endX = activeBox.x + activeBox.w / 2;
+        svg += '<line x1="' + startX + '" y1="333" x2="' + (endX - 8) + '" y2="333" stroke="#1D4ED8" stroke-width="2.4" stroke-dasharray="6,3"/>';
+        svg += '<polygon points="' + endX + ',333 ' + (endX - 9) + ',328 ' + (endX - 9) + ',338" fill="#1D4ED8"/>';
+        svg += '<text x="' + ((startX + endX) / 2) + '" y="329" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1D4ED8">Deegrek verplaatst → ' + C.escHtml(zoneObj.short) + '</text>';
+      } else {
+        svg += '<text x="380" y="334" text-anchor="middle" font-size="8.6" font-weight="600" fill="#64748B">Looproute: klik op Rijsvertrager (4 °C), Rijskast (28 °C) of Vriescel (−18 °C) om het rek te verrijden</text>';
+      }
+
+      zoneBoxes.forEach(function (zb) {
+        const z = ZONES.find(function (item) { return item.id === zb.id; });
+        const hasRack = zoneChoice === zb.id;
+        const cx = zb.x + zb.w / 2;
+        svg += '<g class="svg-clickable" data-svg-zone="' + zb.id + '" role="button" tabindex="0" aria-label="Verplaats deegrek naar ' + C.escHtml(z.name) + ' (' + C.escHtml(z.temp) + ')">';
+        svg += '<rect x="' + zb.x + '" y="156" width="' + zb.w + '" height="164" rx="7" fill="' + (hasRack ? '#FFFFFF' : zb.bg) + '" stroke="' + (hasRack ? '#1D4ED8' : '#CBD5E1') + '" stroke-width="' + (hasRack ? '2.6' : '1.4') + '"/>';
+        // Zone header met temperatuur (altijd leesbaar zonder kleur)
+        svg += '<rect x="' + zb.x + '" y="156" width="' + zb.w + '" height="24" rx="7" fill="' + zb.header + '"/>';
+        svg += '<text x="' + (zb.x + 8) + '" y="172" font-size="9.4" font-weight="700" fill="#FFFFFF">' + C.escHtml(z.short) + '</text>';
+        svg += '<text x="' + (zb.x + zb.w - 8) + '" y="172" text-anchor="end" font-family="monospace" font-size="10.2" font-weight="700" fill="#FDE68A">' + C.escHtml(z.temp) + '</text>';
+
+        // Achtergrond-illustratie van de ruimte (werkbank/koeldeur/rijskast/vriesdeur)
+        if (zb.id === 'werkbank') {
+          svg += '<rect x="' + (zb.x + 10) + '" y="188" width="' + (zb.w - 20) + '" height="14" rx="3" fill="url(#g4-wood)" stroke="#8C6239" stroke-width="1"/>';
+        } else if (zb.id === 'koeling') {
+          svg += '<rect x="' + (zb.x + 12) + '" y="186" width="' + (zb.w - 24) + '" height="96" rx="4" fill="#DBEAFE" opacity="0.45" stroke="#93C5FD"/>';
+          svg += '<rect x="' + (zb.x + zb.w - 22) + '" y="220" width="5" height="24" rx="2" fill="#475569"/>';
+        } else if (zb.id === 'rijskast') {
+          svg += '<rect x="' + (zb.x + 12) + '" y="186" width="' + (zb.w - 24) + '" height="96" rx="4" fill="#FFEDD5" opacity="0.55" stroke="#FDBA74"/>';
+          svg += '<path d="M' + (cx - 20) + ' 200 Q' + (cx - 24) + ' 193 ' + (cx - 19) + ' 188 M' + (cx + 18) + ' 200 Q' + (cx + 14) + ' 193 ' + (cx + 19) + ' 188" fill="none" stroke="#EA580C" stroke-width="1.3" opacity="0.5"/>';
+        } else {
+          svg += '<rect x="' + (zb.x + 12) + '" y="186" width="' + (zb.w - 24) + '" height="96" rx="4" fill="#E2E8F0" opacity="0.7" stroke="#94A3B8"/>';
+          svg += '<text x="' + (zb.x + 22) + '" y="200" font-size="11" fill="#334155">❄</text><text x="' + (zb.x + zb.w - 30) + '" y="200" font-size="11" fill="#334155">❄</text>';
+        }
+
+        if (hasRack) {
+          // Teken het fysieke verrijdbare deegrek IN deze zone!
+          svg += drawDoughRackSvg(cx, 202, zb.id);
+          svg += '<rect x="' + (zb.x + 8) + '" y="289" width="' + (zb.w - 16) + '" height="24" rx="4" fill="' + (z.ok ? '#ECFDF3' : '#FEF2F2') + '" stroke="' + (z.ok ? '#15803D' : '#991B1B') + '"/>';
+          svg += '<text x="' + cx + '" y="304.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="' + (z.ok ? '#14532D' : '#991B1B') + '">' + C.escHtml(z.statusSym + ' ' + z.statusShort) + '</text>';
+        } else {
+          svg += '<text x="' + cx + '" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">' + C.escHtml(zb.desc) + '</text>';
+          svg += '<rect x="' + (zb.x + 22) + '" y="246" width="' + (zb.w - 44) + '" height="24" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-dasharray="3,2"/>';
+          svg += '<text x="' + cx + '" y="261.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1D4ED8">→ Rij rek hierheen</text>';
+          svg += '<text x="' + cx + '" y="304" text-anchor="middle" font-size="8.2" fill="#64748B">Leeg · klik om te verplaatsen</text>';
+        }
         svg += '</g>';
       });
-      svg += '<text x="28" y="334" font-size="10.2" font-weight="600" fill="#36404D">' + (zoneObj ? C.escHtml(zoneObj.preview) : 'Nog geen zone gekozen voor het wachtende deegrek.') + '</text>';
 
-      // STATION 4: Teamoverleg (3-uit-5 status)
-      svg += '<rect x="494" y="186" width="230" height="164" rx="10" fill="#FFFFFF" stroke="' + (commOk ? '#15803D' : '#94A3B8') + '" stroke-width="1.8"/>';
-      svg += '<rect x="494" y="186" width="230" height="27" rx="10" fill="#36404D"/>';
-      svg += '<text x="506" y="204" font-size="10.5" font-weight="700" fill="#FFFFFF">STATION 4 · TEAMOVERLEG</text>';
-      svg += '<circle cx="609" cy="248" r="20" fill="#E2E8F0" stroke="#475569" stroke-width="1.5"/>';
-      svg += '<path d="M585 304 Q609 272 633 304 Z" fill="#475569"/>';
-      svg += '<text x="609" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="' + (commOk ? '#14532D' : '#36404D') + '">' + (commOk ? '✓ 3 kernpunten gereed' : countSelectedComm() + ' / 3 punten geselecteerd') + '</text>';
+      // ================================================================
+      // ONDERBALK: LIVE RIJSMETER + NOODVOORSTEL-ZAK + TEAMOVERLEG
+      // ================================================================
+      // 1. Live rijsvoortgang-meter (kleuronafhankelijk met 0%..100% + streefzone 45–65%)
+      svg += '<rect x="12" y="350" width="276" height="60" rx="8" fill="#FFFFFF" stroke="' + (zoneObj.ok ? '#15803D' : '#991B1B') + '" stroke-width="1.6"/>';
+      svg += '<text x="22" y="366" font-size="9.2" font-weight="700" fill="#36404D">RIJSVOORTGANG NA 60 MIN · ' + C.escHtml(zoneObj.short.toUpperCase()) + ' (' + C.escHtml(zoneObj.temp) + ')</text>';
+      // Meterbalk (0% tot 140%)
+      svg += '<rect x="22" y="374" width="256" height="14" rx="5" fill="#E2E8F0"/>';
+      // Optimale zone bracket (45%–65% op schaal 0..140 -> x=22+82..119)
+      svg += '<rect x="104" y="372" width="38" height="18" rx="2" fill="none" stroke="#15803D" stroke-width="1.6" stroke-dasharray="3,2"/>';
+      const fillW = Math.min(256, Math.round((zoneObj.riseEnd / 140) * 256));
+      svg += '<rect x="22" y="374" width="' + fillW + '" height="14" rx="5" fill="' + (zoneObj.ok ? '#15803D' : (zoneChoice === 'werkbank' ? 'url(#g4-hatch-warn)' : 'url(#g4-hatch)')) + '"/>';
+      svg += '<text x="22" y="401" font-size="8.6" font-weight="700" fill="' + (zoneObj.ok ? '#14532D' : '#991B1B') + '">' + C.escHtml(zoneObj.statusSym + ' ' + zoneObj.riseStart + '% → ' + zoneObj.riseEnd + '% (streef: 45–65%)') + '</text>';
+
+      // 2. Klikbare noodvoorstel-zak (etiketinspectie direct vanaf vloer!)
+      svg += '<g class="svg-clickable" data-svg-inspect="1" role="button" tabindex="0" aria-label="Inspecteer etiket noodvoorstel">';
+      svg += '<rect x="296" y="350" width="252" height="60" rx="8" fill="' + (safetyHazard ? '#FEF2F2' : (safetyOk ? '#ECFDF3' : '#FFFFFF')) + '" stroke="' + (safetyHazard ? '#991B1B' : (safetyOk ? '#15803D' : '#64748B')) + '" stroke-width="' + (safetyHazard ? '2.4' : '1.6') + '"/>';
+      svg += '<path d="M308 368 Q318 359 328 368 L330 400 L306 400 Z" fill="#EFE4CE" stroke="#9A7B56" stroke-width="1.2"/>';
+      svg += '<rect x="310" y="376" width="16" height="10" rx="2" fill="#FFFFFF" stroke="#94A3B8"/>';
+      svg += '<text x="338" y="368" font-size="9.2" font-weight="700" fill="' + (safetyHazard ? '#991B1B' : '#36404D') + '">NOODVOORSTEL · ETIKETCHECK</text>';
+      svg += '<text x="338" y="383" font-size="8.8" font-weight="600" fill="#36404D">' + C.escHtml(vr.proposalTitle) + '</text>';
+      svg += '<text x="338" y="399" font-size="8.6" font-weight="700" fill="' + (safetyHazard ? '#991B1B' : (safetyOk ? '#14532D' : '#1D4ED8')) + '">' + (safetyHazard ? '✕ GEBLOKKEERD op HACCP!' : (safetyOk ? '✓ Afgewezen op etiket/norm' : (specInspected ? 'Etiket open ↓ — neem besluit' : 'Klik om etiket te inspecteren ↓'))) + '</text>';
+      svg += '</g>';
+
+      // 3. Teamoverleg & status
+      svg += '<rect x="556" y="350" width="192" height="60" rx="8" fill="#FFFFFF" stroke="' + (commOk ? '#15803D' : '#64748B') + '" stroke-width="1.6"/>';
+      svg += '<circle cx="578" cy="374" r="9" fill="#E2E8F0" stroke="#475569" stroke-width="1.3"/>';
+      svg += '<path d="M565 398 Q578 383 591 398 Z" fill="#475569"/>';
+      svg += '<text x="598" y="370" font-size="9.2" font-weight="700" fill="#36404D">TEAMOVERLEG</text>';
+      svg += '<text x="598" y="385" font-size="9.2" font-weight="700" fill="' + (commOk ? '#14532D' : '#475569') + '">' + (commOk ? '✓ 3/3 kernpunten' : countSelectedComm() + ' / 3 gekozen') + '</text>';
+      svg += '<text x="598" y="399" font-size="8.4" fill="#64748B">Vooruit: ' + (pullObj ? C.escHtml(pullObj.short) : 'nog kiezen') + '</text>';
 
       svg += '</svg>';
       return svg;
@@ -1498,30 +1734,32 @@ body.is-embed .app-main {
       html += '<div class="svg-workbench">' + buildFloorplanSvg(vr) + '</div>';
 
       html += '<div class="tool-tray">';
-      // 1. Aantallen splitsen
-      html += '<div class="tool-tray-header"><span>1. Herverdeel aantallen (totaal ' + vr.totalOrder + ' ' + C.escHtml(vr.unitName) + ')</span></div>';
-      html += '<div class="two-col" style="margin-bottom:12px;">';
-      html += '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><label for="g4-b1" style="font-size:0.84rem;font-weight:700;">Batch 1 (nu, max ' + vr.maxBatch1 + '):</label><button type="button" class="btn btn-ghost btn-sm" data-step-b1="-2">−2</button><input id="g4-b1" class="num-input" style="width:66px;" type="number" min="0" max="60" inputmode="numeric" value="' + batch1 + '"><button type="button" class="btn btn-ghost btn-sm" data-step-b1="2">+2</button></div>';
-      html += '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><label for="g4-b2" style="font-size:0.84rem;font-weight:700;">Batch 2 (later):</label><button type="button" class="btn btn-ghost btn-sm" data-step-b2="-2">−2</button><input id="g4-b2" class="num-input" style="width:66px;" type="number" min="0" max="60" inputmode="numeric" value="' + batch2 + '"><button type="button" class="btn btn-ghost btn-sm" data-step-b2="2">+2</button></div>';
+      // 1. Aantallen splitsen + herstelknop naar bewaarde oude planning
+      html += '<div class="tool-tray-header"><span>1. Herstel te late levering door aantallen te splitsen (totaal ' + vr.totalOrder + ' ' + C.escHtml(vr.unitName) + ')</span>';
+      html += '<button type="button" class="btn btn-ghost btn-sm" id="g4-restore-old">Vergelijk / terug naar oude planning</button></div>';
+      html += '<div class="two-col" style="margin-bottom:10px;">';
+      html += '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><label for="g4-b1" style="font-size:0.84rem;font-weight:700;">Batch 1 (nu, max ' + vr.maxBatch1 + '):</label><button type="button" class="btn btn-ghost btn-sm" data-step-b1="-2">−2</button><input id="g4-b1" class="num-input" style="width:64px;" type="number" min="0" max="60" inputmode="numeric" value="' + batch1 + '"><button type="button" class="btn btn-ghost btn-sm" data-step-b1="2">+2</button></div>';
+      html += '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><label for="g4-b2" style="font-size:0.84rem;font-weight:700;">Batch 2 (later):</label><button type="button" class="btn btn-ghost btn-sm" data-step-b2="-2">−2</button><input id="g4-b2" class="num-input" style="width:64px;" type="number" min="0" max="60" inputmode="numeric" value="' + batch2 + '"><button type="button" class="btn btn-ghost btn-sm" data-step-b2="2">+2</button></div>';
       html += '</div>';
 
-      // 2. Orderbord (3 echte orderkaarten met voorraad én doorlooptijd!)
+      // 2. Orderbord (3 echte orderkaarten met voorraad én doorlooptijd)
       html += '<div style="font-size:0.84rem;font-weight:700;margin-bottom:4px;">2. Orderbord · Welke wachtende order schuif je naar voren tijdens de wachttijd?</div>';
-      html += '<div class="choice-grid" style="margin-bottom:12px;">';
+      html += '<div class="choice-grid" style="margin-bottom:10px;">';
       C.shuffleDeterministic(vr.orderCards, variantIdx * 13 + 2).forEach(function (card) {
         html += '<button type="button" class="choice-btn ' + (pullChoice === card.id ? 'active' : '') + '" data-g4-pull="' + card.id + '"><strong>' + C.escHtml(card.title) + '</strong><span class="subtle">' + C.escHtml(card.meta) + '</span></button>';
       });
       html += '</div>';
 
-      // 3. Deegrek plaatsen (toetsenbord-synchroon met Station 3 in SVG)
-      html += '<div style="font-size:0.84rem;font-weight:700;margin-bottom:4px;">3. Wachtend deegrek plaatsen (klik op Station 3 of kies een zone):</div>';
-      html += '<div class="tool-buttons" style="margin-bottom:12px;">';
+      // 3. Deegrek verplaatsen (toetsenbord-synchroon met de 4 zones op de bakkerijvloer)
+      html += '<div style="font-size:0.84rem;font-weight:700;margin-bottom:4px;">3. Deegrek verplaatsen op de bakkerijvloer (klik op vloerzone of kies met toetsenbord):</div>';
+      html += '<div class="tool-buttons" style="margin-bottom:10px;">';
       ZONES.forEach(function (z) {
-        html += '<button type="button" class="tool-btn ' + (zoneChoice === z.id ? 'tool-selected' : '') + '" data-g4-zone="' + z.id + '">' + C.escHtml(z.name) + ' (' + C.escHtml(z.temp) + ')</button>';
+        const active = zoneChoice === z.id;
+        html += '<button type="button" class="tool-btn ' + (active ? 'tool-selected' : '') + '" data-g4-zone="' + z.id + '" aria-pressed="' + active + '">' + (active ? '● ' : '') + C.escHtml(z.short) + ' (' + C.escHtml(z.temp) + ')</button>';
       });
       html += '</div>';
 
-      // 4. Etiket- / specificatie-inspectie op noodvoorstel (HACCP zonder karikatuur!)
+      // 4. Etiket- / specificatie-inspectie op noodvoorstel
       html += '<div style="font-size:0.84rem;font-weight:700;margin-bottom:4px;">4. Noodvoorstel collega: ' + C.escHtml(vr.proposalTitle) + '</div>';
       html += '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">';
       html += '<button type="button" class="btn btn-secondary btn-sm" id="g4-inspect-spec">' + (specInspected ? 'Etiket / specificatie geopend' : 'Inspecteer etiket / specificatie') + '</button>';
@@ -1532,9 +1770,9 @@ body.is-embed .app-main {
         html += '<div class="inspect-card" id="g4-spec-card"><strong>Etiket / specificatie:</strong> ' + C.escHtml(vr.proposalSpec) + '</div>';
       }
 
-      // 5. Overleg-bouwstenen (kies 3 van 5 gelijkwaardig korte punten!)
-      html += '<div style="font-size:0.84rem;font-weight:700;margin:12px 0 4px 0;">5. Melding aan leidinggevende &amp; team (kies exact 3 juiste punten):</div>';
-      html += '<div class="comm-check-grid" style="margin-bottom:12px;">';
+      // 5. Overleg-bouwstenen (kies 3 van 5)
+      html += '<div style="font-size:0.84rem;font-weight:700;margin:10px 0 4px 0;">5. Melding aan leidinggevende &amp; team (kies exact 3 juiste punten):</div>';
+      html += '<div class="comm-check-grid" style="margin-bottom:10px;">';
       C.shuffleDeterministic(vr.commItems, variantIdx * 29 + 7).forEach(function (it) {
         const chk = !!commSelected[it.id];
         html += '<label class="comm-check-item ' + (chk ? 'checked' : '') + '"><input type="checkbox" data-g4-comm="' + it.id + '" ' + (chk ? 'checked' : '') + ' style="width:17px;height:17px;margin-top:2px;"><span>' + C.escHtml(it.text) + '</span></label>';
@@ -1552,9 +1790,9 @@ body.is-embed .app-main {
       html += '<h2 class="card-title">' + C.escHtml(vr.alertTitle) + '</h2>';
       html += '<p style="margin:0 0 8px 0;font-size:0.88rem;">' + C.escHtml(vr.alertBody) + '</p>';
       html += '<div style="display:flex;flex-wrap:wrap;gap:6px;">';
-      html += '<span class="chip">Totaal: ' + vr.totalOrder + ' st</span>';
-      html += '<span class="chip chip-kd">Spoed: ' + vr.urgentNeeded + ' st</span>';
-      html += '<span class="chip">Max nu: ' + vr.maxBatch1 + ' st</span>';
+      html += '<span class="chip">Oud: ' + fmtTime(vr.oldPlan.oldDueMin) + '</span>';
+      html += '<span class="chip chip-kd">Nieuw: ' + fmtTime(vr.newDueMin) + '</span>';
+      html += '<span class="chip">Spoed: ' + vr.urgentNeeded + ' / Max: ' + vr.maxBatch1 + '</span>';
       html += '</div></div>';
 
       html += '<div class="rail-card">';
@@ -1562,9 +1800,9 @@ body.is-embed .app-main {
       html += '<div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:' + Math.round((doneSteps / 5) * 100) + '%"></div></div>';
       html += '<div class="subtle" style="margin-bottom:8px;font-weight:600;">' + C.escHtml(vr.label) + '</div>';
       html += '<ul class="step-checklist">';
-      html += '<li class="' + (splitOk ? 'step-done' : 'step-active') + '">' + (splitOk ? '✓' : '1.') + ' Aantallen verdeeld over Batch 1 &amp; 2</li>';
+      html += '<li class="' + (splitOk ? 'step-done' : 'step-active') + '">' + (splitOk ? '✓' : '1.') + ' Te late levering hersteld (Batch 1 &amp; 2)</li>';
       html += '<li class="' + (pullOk ? 'step-done' : '') + '">' + (pullOk ? '✓' : '2.') + ' Passende order naar voren geschoven</li>';
-      html += '<li class="' + (coolOk ? 'step-done' : '') + '">' + (coolOk ? '✓' : '3.') + ' Wachtend deegrek in juiste zone geplaatst</li>';
+      html += '<li class="' + (coolOk ? 'step-done' : '') + '">' + (coolOk ? '✓' : '3.') + ' Deegrek op vloer naar juiste klimaatcel verplaatst</li>';
       html += '<li class="' + (safetyOk ? 'step-done' : '') + '">' + (safetyOk ? '✓' : '4.') + ' Noodvoorstel beoordeeld op etiket/norm</li>';
       html += '<li class="' + (commOk ? 'step-done' : '') + '">' + (commOk ? '✓' : '5.') + ' 3 kernpunten voor teamoverleg gekozen</li>';
       html += '</ul>';
@@ -1574,13 +1812,13 @@ body.is-embed .app-main {
       html += '</div>';
       html += '<div class="glossary-panel" id="g4-help-panel" hidden>';
       html += '<strong>Bijsturen (B1-K2-W2 p. 11 · B1-K1-W1 p. 7 · W5 p. 8–9)</strong><ul>';
-      html += '<li><strong>Routing:</strong> kijk naar zowel grondstofvoorraad als verwerkingstijd vóór het vervolgslot.</li>';
-      html += '<li><strong>Klimaatcellen:</strong> 4 °C remt de rijs gecontroleerd; 28 °C versnelt naar overrijs; −18 °C vraagt te veel ontdooitijd.</li>';
-      html += '<li><strong>HACCP:</strong> controleer altijd het volledige etiket op wettelijke allergenen voordat je een alternatief vrijgeeft.</li>';
+      html += '<li><strong>Oude planning bewaren:</strong> gebruik de oorspronkelijke afhaaltijd als referentie bij het herverdelen van Batch 1 en 2.</li>';
+      html += '<li><strong>Deegrek &amp; rijsvoortgang:</strong> 22 °C werkbank geeft 95% (te snel); 4 °C rijsvertrager remt gecontroleerd naar 52%; 28 °C geeft 135% overrijs; −18 °C bevriest (+90 min ontdooien).</li>';
+      html += '<li><strong>HACCP:</strong> inspecteer altijd het etiket op allergenen/normen vóór vrijgave.</li>';
       html += '</ul></div>';
       html += '</div>';
 
-      html += '<div class="safety-strip">' + C.iconSvg('warn') + '<div><strong>Veiligheid &amp; HACCP:</strong> Inspecteer altijd etiketten en machinenormen voordat je een noodvoorstel toepast. Valideer procedures met de docent.</div></div>';
+      html += '<div class="safety-strip">' + C.iconSvg('warn') + '<div><strong>Veiligheid &amp; HACCP:</strong> Inspecteer altijd etiketten en machinenormen voordat je een noodvoorstel toepast. Alle tijden zijn <em>casusgegevens</em> — valideer procedures met de docent.</div></div>';
 
       html += '</aside></div>';
 
@@ -1605,19 +1843,56 @@ body.is-embed .app-main {
         resetState();
       });
 
+      root.querySelector('#g4-restore-old').addEventListener('click', function () {
+        batch1 = vr.totalOrder;
+        batch2 = 0;
+        zoneChoice = 'werkbank';
+        C.playTone('click');
+        banner = {
+          kind: 'info',
+          title: 'Teruggezet naar uitgangspunt (oude planning)',
+          text: 'Je ziet nu weer het effect zonder bijsturing: Batch 1 (' + batch1 + ' st) is te laat voor ' + fmtTime(vr.newDueMin) + ' en het deegrek staat op de werkbank (22 °C). Pas Batch 1 & 2 en de rekpositie aan om te herstellen.'
+        };
+        render();
+      });
+
       function setZone(zid) {
         zoneChoice = zid;
+        const z = ZONES.find(function (item) { return item.id === zid; });
+        C.playTone(z && z.ok ? 'ok' : 'click');
+        if (z) {
+          banner = {
+            kind: z.ok ? 'ok' : 'info',
+            title: 'Deegrek verplaatst naar ' + z.name + ' (' + z.temp + ')',
+            text: z.preview
+          };
+        }
+        render();
+      }
+
+      function openSpec() {
+        specInspected = true;
         C.playTone('click');
         render();
+      }
+
+      function bindSvgHandlers(container) {
+        container.querySelectorAll('[data-svg-zone]').forEach(function (gEl) {
+          gEl.addEventListener('click', function () { setZone(gEl.getAttribute('data-svg-zone')); });
+          gEl.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setZone(gEl.getAttribute('data-svg-zone')); } });
+        });
+        const insp = container.querySelector('[data-svg-inspect]');
+        if (insp) {
+          insp.addEventListener('click', openSpec);
+          insp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openSpec(); } });
+        }
       }
 
       function refreshFloorplanOnly() {
         const wb = root.querySelector('.svg-workbench');
         if (wb) {
           wb.innerHTML = buildFloorplanSvg(vr);
-          wb.querySelectorAll('[data-svg-zone]').forEach(function (gEl) {
-            gEl.addEventListener('click', function () { setZone(gEl.getAttribute('data-svg-zone')); });
-          });
+          bindSvgHandlers(wb);
         }
       }
 
@@ -1634,19 +1909,12 @@ body.is-embed .app-main {
         btn.addEventListener('click', function () { pullChoice = btn.getAttribute('data-g4-pull'); C.playTone('click'); render(); });
       });
 
-      root.querySelectorAll('[data-svg-zone]').forEach(function (gEl) {
-        gEl.addEventListener('click', function () { setZone(gEl.getAttribute('data-svg-zone')); });
-        gEl.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setZone(gEl.getAttribute('data-svg-zone')); } });
-      });
+      bindSvgHandlers(root);
       root.querySelectorAll('[data-g4-zone]').forEach(function (btn) {
         btn.addEventListener('click', function () { setZone(btn.getAttribute('data-g4-zone')); });
       });
 
-      root.querySelector('#g4-inspect-spec').addEventListener('click', function () {
-        specInspected = true;
-        C.playTone('click');
-        render();
-      });
+      root.querySelector('#g4-inspect-spec').addEventListener('click', openSpec);
 
       root.querySelectorAll('[data-g4-proposal]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -1678,14 +1946,17 @@ body.is-embed .app-main {
 
       root.querySelector('#g4-trial-sim').addEventListener('click', function () {
         C.playTone('click');
+        const z = ZONES.find(function (item) { return item.id === zoneChoice; });
         if (batch1 > vr.maxBatch1) {
-          banner = { kind: 'info', title: 'Batch 1 (' + batch1 + ' st) overschrijdt capaciteit (' + vr.maxBatch1 + ' st)', text: 'Verlaag Batch 1 naar ' + vr.urgentNeeded + '–' + vr.maxBatch1 + ' st en schuif de rest door naar Batch 2. (Simulatie telt niet als fout.)' };
+          banner = { kind: 'info', title: 'Batch 1 (' + batch1 + ' st) blijft te laat voor ' + fmtTime(vr.newDueMin), text: 'Boven max ' + vr.maxBatch1 + ' st moet je wachten op levering (' + fmtTime(vr.b1DelayedMin) + '). Verlaag Batch 1 naar ' + vr.urgentNeeded + '–' + vr.maxBatch1 + ' st en schuif de rest naar Batch 2. (Simulatie telt niet als fout.)' };
         } else if (batch1 < vr.urgentNeeded) {
-          banner = { kind: 'info', title: 'Spoedorder nog niet compleet in Batch 1', text: 'Je hebt minstens ' + vr.urgentNeeded + ' stuks nodig in Batch 1. (Simulatie telt niet als fout.)' };
+          banner = { kind: 'info', title: 'Spoedorder nog niet compleet in Batch 1', text: 'Je hebt minstens ' + vr.urgentNeeded + ' stuks nodig in Batch 1 voor ' + fmtTime(vr.newDueMin) + '. (Simulatie telt niet als fout.)' };
         } else if ((batch1 + batch2) !== vr.totalOrder) {
           banner = { kind: 'info', title: 'Totaal is ' + (batch1 + batch2) + ' i.p.v. ' + vr.totalOrder + ' st', text: 'Zorg dat Batch 1 + Batch 2 samen exact ' + vr.totalOrder + ' st zijn. (Simulatie telt niet als fout.)' };
+        } else if (!z || !z.ok) {
+          banner = { kind: 'info', title: 'Levertijd hersteld, let op positie deegrek (' + (z ? z.name : '') + ')', text: (z ? z.preview : '') + ' (Simulatie telt niet als fout.)' };
         } else {
-          banner = { kind: 'info', title: 'Aantallensplitsing (' + batch1 + ' + ' + batch2 + ') past binnen capaciteit', text: 'Controleer nu ook orderbord, klimaatzone, etiketinspectie en teammelding.' };
+          banner = { kind: 'info', title: 'Herstelplanning (' + batch1 + ' + ' + batch2 + ') & deegrek (4 °C) staan scherp', text: 'Controleer nu ook orderbord, etiketinspectie en de 3 overlegpunten.' };
         }
         render();
       });
@@ -1698,7 +1969,7 @@ body.is-embed .app-main {
             kind: 'hazard',
             title: 'Uitvoering geblokkeerd op HACCP / veiligheid',
             text: proposalDecision === 'allow' ? vr.proposalHazardWhy : 'Inspecteer eerst het etiket/de specificatie van het noodvoorstel (stap 4) en neem een veilig besluit.',
-            hint: 'Open het etiket bij stap 4 en wijs het onveilige alternatief af.'
+            hint: 'Open het etiket bij stap 4 (of klik op de zak op de bakkerijvloer) en wijs het onveilige alternatief af.'
           };
           render(); return;
         }
@@ -1706,10 +1977,10 @@ body.is-embed .app-main {
           errors += 1;
           C.playTone('warn');
           let reason = '';
-          if (batch1 > vr.maxBatch1) reason = 'Batch 1 (' + batch1 + ' st) overschrijdt de huidige capaciteit/voorraad van ' + vr.maxBatch1 + ' st.';
-          else if (batch1 < vr.urgentNeeded) reason = 'Met ' + batch1 + ' st kom je ' + (vr.urgentNeeded - batch1) + ' st tekort voor de spoedorder (' + vr.urgentNeeded + ' st).';
+          if (batch1 > vr.maxBatch1) reason = 'Batch 1 (' + batch1 + ' st) overschrijdt de directe capaciteit (' + vr.maxBatch1 + ' st) en komt daardoor te laat (' + fmtTime(vr.b1DelayedMin) + ' i.p.v. ' + fmtTime(vr.newDueMin) + ').';
+          else if (batch1 < vr.urgentNeeded) reason = 'Met ' + batch1 + ' st kom je ' + (vr.urgentNeeded - batch1) + ' st tekort voor de vervroegde spoedorder (' + vr.urgentNeeded + ' st om ' + fmtTime(vr.newDueMin) + ').';
           else reason = 'Batch 1 (' + batch1 + ') + Batch 2 (' + batch2 + ') = ' + (batch1 + batch2) + ' i.p.v. ' + vr.totalOrder + ' st.';
-          banner = { kind: 'warn', title: 'Herverdeling aantallen klopt nog niet', text: reason, hint: 'Plan ' + vr.urgentNeeded + '–' + vr.maxBatch1 + ' st in Batch 1 en de rest (' + vr.totalOrder + ' − Batch 1) in Batch 2.' };
+          banner = { kind: 'warn', title: 'Te late levering nog niet hersteld', text: reason, hint: 'Plan ' + vr.urgentNeeded + '–' + vr.maxBatch1 + ' st in Batch 1 en de rest (' + vr.totalOrder + ' − Batch 1) in Batch 2.' };
           render(); return;
         }
         const pullObj = vr.orderCards.find(function (c) { return c.id === pullChoice; });
@@ -1723,7 +1994,7 @@ body.is-embed .app-main {
         if (!zObj || !zObj.ok) {
           errors += 1;
           C.playTone('warn');
-          banner = { kind: 'warn', title: 'Onjuiste klimaatzone voor wachtend deeg', text: zObj ? zObj.why : 'Plaats het wachtende deegrek op een van de 3 zones in Station 3.', hint: 'Kies de zone die de fermentatie gecontroleerd vertraagt zonder het deeg te bevriezen.' };
+          banner = { kind: 'warn', title: 'Deegrek staat in onjuiste zone (' + (zObj ? zObj.name : '') + ')', text: zObj ? zObj.why : 'Verplaats het deegrek op de bakkerijvloer naar de juiste klimaatcel.', hint: 'Kies de klimaatcel die de rijsvoortgang gecontroleerd vertraagt (45–65%) zonder te bevriezen.' };
           render(); return;
         }
         if (!commIsCorrect(vr)) {
@@ -1732,7 +2003,7 @@ body.is-embed .app-main {
           banner = {
             kind: 'warn',
             title: 'Teammelding onvolledig of onjuist (' + countSelectedComm() + ' gekozen)',
-            text: 'Selecteer exact de 3 juiste overlegpunten (aantallen/spoed, aangepaste levertijd Batch 2 en koelstatus) zonder eigenmachtige annulering of korting.',
+            text: 'Selecteer exact de 3 juiste overlegpunten (spoedlevering, aangepaste levertijd Batch 2 en koelpositie deegrek) zonder eigenmachtige annulering of korting.',
             hint: 'Kies de 3 punten die de leidinggevende en collega’s direct nodig hebben om de ochtenddienst strak te draaien.'
           };
           render(); return;
@@ -1743,8 +2014,8 @@ body.is-embed .app-main {
         C.playTone('ok');
         banner = {
           kind: 'ok',
-          title: 'Planning en routing veilig bijgestuurd (B1-K2-W2 / B1-K1-W1 / B1-K1-W5)',
-          text: 'Spoedorder (' + batch1 + ' st) is op tijd, Batch 2 (' + batch2 + ' st) volgt gecontroleerd, deeg staat in de rijsvertrager (4 °C), het noodvoorstel is op etiket beoordeeld en het teamoverleg is compleet.'
+          title: 'Te late levering en routing veilig hersteld (B1-K2-W2 / B1-K1-W1 / B1-K1-W5)',
+          text: 'Spoedorder (' + batch1 + ' st) is op tijd voor ' + fmtTime(vr.newDueMin) + ', oude planning blijft bewaard, deegrek staat stabiel in de rijsvertrager (4 °C, 52% rijs), noodvoorstel is op etiket afgewezen en het teamoverleg is compleet.'
         };
         render();
       });
